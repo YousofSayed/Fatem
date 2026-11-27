@@ -1,0 +1,351 @@
+
+    <!DOCTYPE html>
+    <html
+      lang="en"
+      data-theme="Fatem Rose"
+      data-mode="light"
+    >
+      <head>
+        
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Fatem" />
+    <meta name="description" content="Fatem operations console for orders, inventory, coupons, settings and backups." />
+    <meta name="keywords" content="Fatem, Egypt, ecommerce, fashion" />
+    <title>Fatem Operations | Admin console</title>
+    <link
+      rel="icon"
+      href="../logo.png"
+    />
+
+    <link rel="stylesheet" href="../css/infinitely-themes.css" />
+    <link rel="stylesheet" href="../global/infinitely.css" />
+    <link rel="stylesheet" href="../global/global.css" />
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../global/global-rules.css" />
+    
+    
+    
+
+    <link rel="stylesheet" href="../css/admin.css" />
+
+    
+    <meta name="fatem-api-url" content="https://script.google.com/macros/s/AKfycby7V2UE2yMMIiBqSUGTesFpCXe0kxbGjeoO9ZPsm0MK0ti3lErjGGCOGQOiyxUB2i-B/exec">
+
+
+      
+      </head>
+      <body
+        id="i9my"
+      >
+        
+        <div v-scope="adminState" class="admin-shell" v-on:vue:mounted="init">
+  <header class="admin-header">
+    <a class="brand" href="#" v-on:click.prevent="goHome" aria-label="Fatem operations home">
+      <span class="brand-mark">F</span>
+      <span>Fatem <em>Operations</em></span>
+    </a>
+    <nav class="tabs" v-if="showApp" aria-label="Admin sections">
+      <button type="button" class="no-drop" v-for="tab in tabs" v-bind:key="tab.id" v-bind:class="['tab', { active: activeTab === tab.id }]" v-on:click="selectTab(tab.id)" v-text="tab.label"></button>
+    </nav>
+    <div class="header-right">
+      <span class="who no-drop" v-text="who"></span>
+      <button type="button" class="ghost" v-if="showApp" v-on:click="logout">Logout</button>
+    </div>
+  </header>
+
+  <section class="login-wrap" v-if="showLogin">
+    <div class="login-story">
+      <p class="eyebrow">Restricted area</p>
+      <h1>Operations, handled quietly.</h1>
+      <p>Confirm cash orders, move stock, issue coupons and run backups. Every change goes through the Apps Script backend; no spreadsheet is ever exposed to the browser.</p>
+      <div class="login-rule"><span>ORDERS</span><span>STOCK</span><span>PROMOTIONS</span></div>
+    </div>
+    <form class="login-card" v-on:submit.prevent="login">
+      <p class="eyebrow">Admin sign in</p>
+      <h2>Enter the console</h2>
+      <p class="lede">Use a store admin account. Your password is sent only to the backend and never stored in the browser.</p>
+      <label>Email<input type="email" v-model.trim="email" required autocomplete="username" placeholder="owner@example.com"></label>
+      <label>Password<input type="password" v-model="password" required minlength="10" autocomplete="current-password"></label>
+      <button class="no-drop" type="submit" v-bind:disabled="busy" v-text="busy ? 'Signing in…' : 'Sign in'"></button>
+      <p class="message no-drop" v-text="message"></p>
+    </form>
+  </section>
+
+  <main class="admin-main" v-if="showApp">
+    <section class="stat-strip">
+      <div class="stat"><span>Products</span><strong class="no-drop" v-text="stats.products"></strong></div>
+      <div class="stat"><span>Orders</span><strong class="no-drop" v-text="stats.orders"></strong></div>
+      <div class="stat primary"><span>Net revenue</span><strong class="no-drop" v-text="stats.revenue"></strong></div>
+      <div class="stat"><span>Low stock</span><strong class="no-drop" v-text="stats.lowStock"></strong></div>
+      <div class="stat"><span>Schema</span><strong class="no-drop" v-text="stats.health"></strong></div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'orders'">
+      <div class="panel-head">
+        <div><p class="eyebrow">Fulfilment</p><h2>Orders</h2></div>
+        <button type="button" class="ghost dark" v-on:click="loadOrders">Refresh</button>
+      </div>
+      <div class="filters">
+        <label>Search<input type="search" v-model.trim="orderQuery" placeholder="Order, phone or email" v-on:keyup.enter="loadOrders"></label>
+        <label>Status
+          <select v-model="orderStatus" v-on:change="loadOrders">
+            <option value="">All</option>
+            <option value="pending">pending</option>
+            <option value="processing">processing</option>
+            <option value="shipped">shipped</option>
+            <option value="delivered">delivered</option>
+            <option value="cancelled">cancelled</option>
+            <option value="refunded">refunded</option>
+          </select>
+        </label>
+        <label>Payment
+          <select v-model="orderPayment" v-on:change="loadOrders">
+            <option value="">All</option>
+            <option value="pending">pending</option>
+            <option value="captured">captured</option>
+            <option value="failed">failed</option>
+            <option value="refunded">refunded</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Payment</th><th>Total</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr v-for="order in orders" v-bind:key="order.id">
+              <td><strong class="no-drop" v-text="order.order_number"></strong><small class="no-drop" v-text="shortDate(order.created_at)"></small></td>
+              <td><span class="no-drop" v-text="orderCustomer(order)"></span><small class="no-drop" v-text="orderPhone(order)"></small></td>
+              <td><span class="pill no-drop" v-text="order.status"></span></td>
+              <td><span class="pill no-drop" v-bind:class="paymentClass(order)" v-text="order.payment_status"></span></td>
+              <td class="num no-drop" v-text="money(order.total_minor)"></td>
+              <td class="actions">
+                <button type="button" class="mini" v-on:click="viewOrder(order)">View</button>
+                <button type="button" class="mini rose" v-if="canConfirmCod(order)" v-on:click="confirmCod(order)">Confirm COD</button>
+                <button type="button" class="mini" v-if="canAdvance(order, 'processing')" v-on:click="setStatus(order, 'processing')">Process</button>
+                <button type="button" class="mini" v-if="canAdvance(order, 'shipped')" v-on:click="setStatus(order, 'shipped')">Ship</button>
+                <button type="button" class="mini" v-if="canAdvance(order, 'delivered')" v-on:click="setStatus(order, 'delivered')">Deliver</button>
+                <button type="button" class="mini danger" v-if="!isClosed(order)" v-on:click="cancelOrder(order)">Cancel</button>
+                <button type="button" class="mini danger" v-if="order.payment_status === 'captured'" v-on:click="refundOrder(order)">Refund</button>
+              </td>
+            </tr>
+            <tr v-if="!orders.length"><td colspan="6" class="empty">No orders match this filter.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="drawer" v-if="selectedOrder">
+        <div class="drawer-head"><h3 class="no-drop" v-text="selectedOrder.order_number"></h3><button type="button" class="ghost dark" v-on:click="closeDrawer">Close</button></div>
+        <dl class="detail-grid">
+          <div><dt>Status</dt><dd class="no-drop" v-text="selectedOrder.status"></dd></div>
+          <div><dt>Payment</dt><dd class="no-drop" v-text="selectedOrder.payment_status"></dd></div>
+          <div><dt>Provider</dt><dd class="no-drop" v-text="selectedOrder.payment_provider"></dd></div>
+          <div><dt>Total</dt><dd class="num no-drop" v-text="money(selectedOrder.total_minor)"></dd></div>
+          <div><dt>Phone</dt><dd class="no-drop" v-text="orderPhone(selectedOrder)"></dd></div>
+          <div><dt>Email</dt><dd class="no-drop" v-text="selectedOrder.email || '—'"></dd></div>
+        </dl>
+        <h4>Items</h4>
+        <ul class="item-list">
+          <li v-for="item in selectedOrder.items" v-bind:key="item.variant_id || item.sku">
+            <span class="no-drop" v-text="orderItemTitle(item)"></span>
+            <span class="no-drop" v-text="'× ' + item.quantity"></span>
+            <strong class="num no-drop" v-text="money(item.line_total_minor)"></strong>
+          </li>
+        </ul>
+        <h4>Timeline</h4>
+        <ul class="timeline">
+          <li v-for="event in selectedOrder.events" v-bind:key="event.id || event.created_at">
+            <span class="no-drop" v-text="event.action || event.event || event.type"></span>
+            <span class="no-drop" v-text="shortDate(event.created_at)"></span>
+          </li>
+          <li v-if="!selectedOrder.events || !selectedOrder.events.length">No events recorded.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'inventory'">
+      <div class="panel-head">
+        <div><p class="eyebrow">Stock control</p><h2>Inventory</h2></div>
+        <button type="button" class="ghost dark" v-on:click="loadInventory">Refresh</button>
+      </div>
+      <div class="filters">
+        <label>Search<input type="search" v-model.trim="inventoryQuery" placeholder="SKU or product" v-on:keyup.enter="loadInventory"></label>
+        <label class="check"><input type="checkbox" v-model="lowOnly" v-on:change="loadInventory"> Low stock only</label>
+      </div>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>SKU</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr v-for="row in inventory" v-bind:key="row.variant_id" v-bind:class="{ picked: selectedVariant && selectedVariant.variant_id === row.variant_id }">
+                <td class="no-drop" v-text="row.product_title"></td><td class="no-drop" v-text="row.sku"></td>
+                <td class="num no-drop" v-text="row.on_hand"></td><td class="num no-drop" v-text="row.reserved"></td><td class="num no-drop" v-text="row.available"></td>
+                <td><button type="button" class="mini" v-on:click="pickVariant(row)">Select</button></td>
+              </tr>
+              <tr v-if="!inventory.length"><td colspan="6" class="empty">No inventory rows.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form class="side-form" v-on:submit.prevent="saveInventory">
+          <h3 class="no-drop" v-text="selectedVariant ? selectedVariant.sku || 'Selected variant' : 'Select a variant'"></h3>
+          <label>Adjustment delta<input type="number" step="1" v-model.number="stockDelta" placeholder="e.g. -2 or 10"></label>
+          <label>Reason<input type="text" v-model.trim="stockReason" placeholder="Stock count / delivery"></label>
+          <button type="button" class="ghost dark" v-bind:disabled="!selectedVariant" v-on:click="adjustStock">Apply delta</button>
+          <label>Absolute on hand<input type="number" step="1" min="0" v-model.number="stockTarget"></label>
+          <button type="submit" v-bind:disabled="!selectedVariant">Set on hand</button>
+          <p class="message no-drop" v-text="inventoryMessage"></p>
+          <h4>Movements</h4>
+          <ul class="timeline">
+            <li v-for="move in movements" v-bind:key="move.id || move.created_at">
+              <span class="no-drop" v-text="move.reason || move.type"></span><span class="num no-drop" v-text="move.delta"></span>
+            </li>
+            <li v-if="!movements.length">No movements for this variant.</li>
+          </ul>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'coupons'">
+      <div class="panel-head"><div><p class="eyebrow">Promotions</p><h2>Coupons</h2></div><button type="button" class="ghost dark" v-on:click="loadCoupons">Refresh</button></div>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Used</th><th>Active</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr v-for="coupon in coupons" v-bind:key="coupon.id">
+                <td><strong class="no-drop" v-text="coupon.code"></strong></td><td class="no-drop" v-text="coupon.type"></td>
+                <td class="num no-drop" v-text="couponValue(coupon)"></td><td class="num no-drop" v-text="coupon.used_count"></td>
+                <td><span class="pill no-drop" v-bind:class="coupon.active ? 'captured' : 'pending'" v-text="coupon.active ? 'active' : 'inactive'"></span></td>
+                <td><button type="button" class="mini danger" v-if="coupon.active" v-on:click="deactivateCoupon(coupon)">Deactivate</button></td>
+              </tr>
+              <tr v-if="!coupons.length"><td colspan="6" class="empty">No coupons yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form class="side-form" v-on:submit.prevent="saveCoupon">
+          <h3>New coupon</h3>
+          <label>Code<input type="text" v-model.trim="coupon.code" required placeholder="FATEM10"></label>
+          <label>Type
+            <select v-model="coupon.type" v-on:change="resetCouponValue">
+              <option value="percent">Percent</option><option value="fixed">Fixed amount</option>
+            </select>
+          </label>
+          <label v-if="coupon.type === 'percent'">Percent (basis points)<input type="number" min="1" max="10000" v-model.number="coupon.percent_bps" required></label>
+          <label v-if="coupon.type === 'fixed'">Value (EGP)<input type="number" min="0.01" step="0.01" v-model.number="coupon.valueMinorEgp" required></label>
+          <label>Minimum order (EGP)<input type="number" min="0" step="0.01" v-model.number="coupon.minOrderEgp"></label>
+          <label>Maximum discount (EGP)<input type="number" min="0" step="0.01" v-model.number="coupon.maxDiscountEgp"></label>
+          <label>Usage limit<input type="number" min="0" step="1" v-model.number="coupon.usage_limit"></label>
+          <button type="submit">Save coupon</button>
+          <p class="message no-drop" v-text="couponMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'customers'">
+      <div class="panel-head"><div><p class="eyebrow">People</p><h2>Customers</h2></div><button type="button" class="ghost dark" v-on:click="loadCustomers">Refresh</button></div>
+      <div class="filters"><label>Search<input type="search" v-model.trim="customerQuery" placeholder="Name, phone or email" v-on:keyup.enter="loadCustomers"></label></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Created</th></tr></thead>
+          <tbody>
+            <tr v-for="customer in customers" v-bind:key="customer.id">
+              <td class="no-drop" v-text="customer.full_name || '—'"></td><td class="no-drop" v-text="customer.phone"></td>
+              <td class="no-drop" v-text="customer.email || '—'"></td><td class="no-drop" v-text="shortDate(customer.created_at)"></td>
+            </tr>
+            <tr v-if="!customers.length"><td colspan="4" class="empty">No customers found.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'settings'">
+      <div class="panel-head"><div><p class="eyebrow">Configuration</p><h2>Settings</h2></div><button type="button" class="ghost dark" v-on:click="loadSettings">Refresh</button></div>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Value</th><th>Type</th><th>Updated</th></tr></thead>
+            <tbody>
+              <tr v-for="setting in settings" v-bind:key="setting.key">
+                <td><strong class="no-drop" v-text="setting.key"></strong></td><td class="value no-drop" v-text="stringify(setting.value)"></td>
+                <td class="no-drop" v-text="setting.value_type"></td><td class="no-drop" v-text="shortDate(setting.updated_at)"></td>
+              </tr>
+              <tr v-if="!settings.length"><td colspan="4" class="empty">No settings returned.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form class="side-form" v-on:submit.prevent="saveSetting">
+          <h3>Update setting</h3>
+          <p class="hint">Owner permission only. Be careful with payment and shipping values.</p>
+          <label>Key<input type="text" v-model.trim="settingDraft.key" required placeholder="cod_enabled"></label>
+          <label>Type
+            <select v-model="settingDraft.value_type">
+              <option value="string">string</option><option value="int">int</option>
+              <option value="bool">bool</option><option value="json">json</option>
+            </select>
+          </label>
+          <label>Value<input type="text" v-model="settingDraft.value" required></label>
+          <button type="submit">Save setting</button>
+          <p class="message no-drop" v-text="settingMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" v-if="activeTab === 'system'">
+      <div class="panel-head"><div><p class="eyebrow">Maintenance</p><h2>System</h2></div></div>
+      <div class="split">
+        <div class="stack">
+          <h3>Jobs</h3>
+          <div class="job-grid">
+            <button class="no-drop" type="button" v-for="job in jobs" v-bind:key="job.id" v-on:click="runJob(job.id)" v-text="job.label"></button>
+          </div>
+          <p class="message no-drop" v-text="jobMessage"></p>
+          <h3>Backups</h3>
+          <ul class="item-list">
+            <li v-for="backup in backups" v-bind:key="backup.id || backup.fileId">
+              <span class="no-drop" v-text="backup.name || backup.fileName || backup.id"></span>
+              <span class="no-drop" v-text="shortDate(backup.createdTime || backup.created_at)"></span>
+            </li>
+            <li v-if="!backups.length">No backups listed.</li>
+          </ul>
+        </div>
+        <form class="side-form" v-on:submit.prevent="exportCsv">
+          <h3>Export a sheet</h3>
+          <label>Table
+            <select v-model="exportTable">
+              <option value="Products">Products</option><option value="Variants">Variants</option>
+              <option value="Orders">Orders</option><option value="OrderItems">OrderItems</option>
+              <option value="Customers">Customers</option><option value="Inventory">Inventory</option>
+              <option value="Coupons">Coupons</option><option value="Settings">Settings</option>
+            </select>
+          </label>
+          <button type="submit">Export CSV</button>
+          <textarea readonly rows="8" v-bind:value="csvPreview" aria-label="CSV preview"></textarea>
+          <p class="message no-drop" v-text="exportMessage"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-footer"><span>Fatem operations</span><span>Sheets private · webhooks authoritative</span></footer>
+</div>
+
+      
+        
+
+        <script src="../global/global.js"></script>
+        <script src="../libs/js/infinitely.js" ></script>
+<script src="../libs/js/dev.js" ></script>
+<script src="../libs/js/gsap.min.js" ></script>
+<script src="../libs/js/scrollTrigger.js" ></script>
+<script src="../libs/js/splitText.js" ></script>
+<script src="../js/motions/admin.js" ></script>
+<script src="../js/admin.js" ></script>
+<script src="../libs/js/initGsap.js" ></script>
+<script src="../libs/js/auto-animate.js" ></script>
+<script src="../libs/js/petite-vue-animated.js" ></script>
+<script src="../libs/js/pVuePlugins.js" ></script>
+<script src="../libs/js/p-vue.js" ></script>
+<script src="../libs/js/initPVue.js" ></script>
+
+          </body>
+          </html>
+          

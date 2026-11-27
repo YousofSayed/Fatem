@@ -1,0 +1,207 @@
+
+    <!DOCTYPE html>
+    <html
+      lang="en"
+      data-theme="Fatem Rose"
+      data-mode="light"
+    >
+      <head>
+        
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Fatem" />
+    <meta name="description" content="Private Fatem store overview with revenue, orders, products and stock watch." />
+    <meta name="keywords" content="Fatem, Egypt, ecommerce, fashion" />
+    <title>Fatem Overview | Store dashboard</title>
+    <link
+      rel="icon"
+      href="../logo.png"
+    />
+
+    <link rel="stylesheet" href="../css/infinitely-themes.css" />
+    <link rel="stylesheet" href="../global/infinitely.css" />
+    <link rel="stylesheet" href="../global/global.css" />
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../global/global-rules.css" />
+    
+    
+    
+
+    <link rel="stylesheet" href="../css/dashboard.css" />
+
+    
+    <meta name="fatem-api-url" content="https://script.google.com/macros/s/AKfycby7V2UE2yMMIiBqSUGTesFpCXe0kxbGjeoO9ZPsm0MK0ti3lErjGGCOGQOiyxUB2i-B/exec">
+
+
+      
+      </head>
+      <body
+        id="i9my"
+      >
+        
+        <div v-scope="dashboardState" class="dashboard-root">
+  <header class="dash-header">
+    <a class="dash-brand" href="index.html" aria-label="Fatem storefront">
+      <span class="dash-mark">F</span>
+      <span>Fatem <em>Overview</em></span>
+    </a>
+    <nav class="dash-nav" aria-label="Admin areas">
+      <a href="index.html">Storefront</a>
+      <a href="pages/fatem-admin.html">Control room</a>
+      <a href="pages/admin.html">Operations</a>
+      <a href="pages/playground.html">API lab</a>
+    </nav>
+    <div class="dash-header-right">
+      <span class="no-drop" id="who" v-text="who"></span>
+      <button id="logout" class="ghost" v-if="showApp" v-on:click="logout">Logout</button>
+    </div>
+  </header>
+
+  <div class="dash-wrap">
+    <section class="login-shell" v-if="showLogin">
+      <div class="login-story">
+        <p class="eyebrow">Private by design</p>
+        <h1>A quiet view of the whole store.</h1>
+        <p>Sign in to see catalogue size, revenue, recent orders and stock watch. The Google Sheet stays private; the browser only talks to Apps Script.</p>
+        <div class="login-rule"><span>ROSE</span><span>WHITE</span><span>BLACK</span></div>
+      </div>
+      <section class="login-card">
+        <p class="eyebrow">Restricted access</p>
+        <h2>Admin sign in</h2>
+        <form v-on:submit.prevent="login">
+          <label class="full">Email
+            <input class="full" type="email" v-model="email" required placeholder="you@example.com" autocomplete="username">
+          </label>
+          <label class="full">Store admin password
+            <input class="full" type="password" v-model="password" required minlength="10" autocomplete="current-password">
+          </label>
+          <button class="full" type="submit">Sign in</button>
+        </form>
+        <p id="loginMsg" class="msg no-drop" v-text="loginMsg"></p>
+      </section>
+    </section>
+
+    <main id="app" v-if="showApp">
+      <div class="overview-head">
+        <div>
+          <p class="eyebrow">Today at a glance</p>
+          <h1>Store overview</h1>
+        </div>
+        <p>All figures are read from the live backend. Money is shown in EGP.</p>
+      </div>
+
+      <section class="kpi-board">
+        <div class="kpi primary">
+          <span>Net revenue · 14 days</span>
+          <strong class="no-drop" id="cardRevenue" v-text="cardRevenue"></strong>
+          <small>after discounts</small>
+        </div>
+        <div class="kpi"><span>Products</span><strong class="no-drop" id="cardProducts" v-text="cardProducts"></strong><small>in catalogue</small></div>
+        <div class="kpi"><span>Orders</span><strong class="no-drop" id="cardOrders" v-text="cardOrders"></strong><small>recorded</small></div>
+        <div class="kpi"><span>Low stock</span><strong class="no-drop" id="cardLowStock" v-text="cardLowStock"></strong><small>needs attention</small></div>
+        <div class="kpi"><span>Schema</span><strong class="no-drop" id="cardHealth" v-text="cardHealth"></strong><small>21 sheets</small></div>
+      </section>
+
+      <section class="panel create-panel">
+        <div class="panel-head">
+          <div><p class="eyebrow">Catalogue</p><h2>Add a product</h2></div>
+          <p>Category, variant and stock are created in one server-side call.</p>
+        </div>
+        <form v-on:submit.prevent="createProduct">
+          <div><label>Title</label><input v-model="title" required placeholder="e.g. Rose cotton tee"></div>
+          <div><label>Slug</label><input v-model="slug" placeholder="optional"></div>
+          <div><label>Category name</label><input v-model="catName" placeholder="e.g. Clothing"></div>
+          <div><label>Category slug</label><input v-model="catSlug" placeholder="optional"></div>
+          <div><label>SKU</label><input v-model="sku" placeholder="optional"></div>
+          <div><label>Price (EGP)</label><input v-model.number="price" type="number" min="0.01" step="0.01" required></div>
+          <div><label>Initial stock</label><input v-model.number="stock" type="number" min="0" step="1"></div>
+          <div><label>Status</label><select v-model="status"><option value="published">published</option><option value="draft">draft</option></select></div>
+          <div class="full"><label>Description</label><textarea v-model="desc" rows="2"></textarea></div>
+          <button class="full" type="submit">Create product</button>
+        </form>
+        <p id="productMsg" class="msg no-drop" v-text="productMsg"></p>
+      </section>
+
+      <section class="panel products-section">
+        <div class="panel-head">
+          <div><p class="eyebrow">Catalogue</p><h2>Products</h2></div>
+          <p>SKU and price come from the active variant.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Status</th></tr></thead>
+            <tbody id="productsBody">
+              <tr v-for="p in products" v-bind:key="p.id">
+                <td class="no-drop" v-text="p.title"></td>
+                <td class="no-drop" v-text="variantSkus(p)"></td>
+                <td class="num no-drop" v-text="variantPrices(p)"></td>
+                <td><span class="chip no-drop" v-text="p.status"></span></td>
+              </tr>
+              <tr v-if="!products.length"><td colspan="4" class="empty">No products yet. Create one above.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-head compact"><h2>Recent orders</h2><a href="pages/admin.html">Open operations →</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Order</th><th>Status</th><th>Payment</th><th>Total</th><th>Phone</th></tr></thead>
+              <tbody id="ordersBody">
+                <tr v-for="o in orders" v-bind:key="o.id">
+                  <td><strong class="no-drop" v-text="o.order_number"></strong></td>
+                  <td><span class="chip no-drop" v-text="o.status"></span></td>
+                  <td><span class="chip no-drop" v-bind:class="o.payment_status" v-text="o.payment_status"></span></td>
+                  <td class="num no-drop" v-text="money(o.total_minor)"></td>
+                  <td class="no-drop" v-text="orderPhone(o)"></td>
+                </tr>
+                <tr v-if="!orders.length"><td colspan="5" class="empty">No orders yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head compact"><h2>Low stock</h2><a href="pages/admin.html">Adjust stock →</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th>SKU</th><th>Available</th><th>Threshold</th></tr></thead>
+              <tbody id="lowBody">
+                <tr v-for="v in lowStock" v-bind:key="v.variant_id">
+                  <td class="no-drop" v-text="v.product_title"></td>
+                  <td class="no-drop" v-text="v.sku"></td>
+                  <td class="num no-drop" v-text="v.available"></td>
+                  <td class="num no-drop" v-text="v.threshold"></td>
+                </tr>
+                <tr v-if="!lowStock.length"><td colspan="4" class="empty">All stock is above threshold.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+      
+        
+
+        <script src="../global/global.js"></script>
+        <script src="../libs/js/infinitely.js" ></script>
+<script src="../libs/js/dev.js" ></script>
+<script src="../libs/js/gsap.min.js" ></script>
+<script src="../libs/js/scrollTrigger.js" ></script>
+<script src="../libs/js/splitText.js" ></script>
+<script src="../js/motions/dashboard.js" ></script>
+<script src="../js/dashboard.js" ></script>
+<script src="../libs/js/initGsap.js" ></script>
+<script src="../libs/js/auto-animate.js" ></script>
+<script src="../libs/js/petite-vue-animated.js" ></script>
+<script src="../libs/js/pVuePlugins.js" ></script>
+<script src="../libs/js/p-vue.js" ></script>
+<script src="../libs/js/initPVue.js" ></script>
+
+          </body>
+          </html>
+          

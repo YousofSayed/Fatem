@@ -1,0 +1,18 @@
+/* Theme: Fatem Rose | Mode: light (Default) */
+[data-theme="fatem-rose"],
+[data-theme="fatem-rose"][data-mode="light"] {
+  --colors-colors-rose: #e11d48;
+  --colors-colors-rose-dark: #9f1239;
+  --colors-colors-rose-light: #fb7185;
+  --colors-colors-rose-tint: #fff1f2;
+  --colors-colors-rose-line: #fecdd3;
+  --colors-colors-white: #ffffff;
+  --colors-colors-black: #0a0a0a;
+  --colors-colors-ink: #18181b;
+  --colors-colors-muted: #71717a;
+  --surfaces-surfaces-page: #fff8f9;
+  --surfaces-surfaces-card: #ffffff;
+  --surfaces-surfaces-header: #0a0a0a;
+  --surfaces-surfaces-input: #ffffff;
+  --typography-fonts-body: "Alexandria", system-ui, sans-serif;
+}

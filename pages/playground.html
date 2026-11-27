@@ -1,0 +1,123 @@
+
+    <!DOCTYPE html>
+    <html
+      lang="en"
+      data-theme="Fatem Rose"
+      data-mode="light"
+    >
+      <head>
+        
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Fatem" />
+    <meta name="description" content="Inspect the live Fatem Apps Script API contract and try safe public reads." />
+    <meta name="keywords" content="Fatem, API, ecommerce, fashion" />
+    <title>Fatem API Lab</title>
+    <link
+      rel="icon"
+      href="../logo.png"
+    />
+
+    <link rel="stylesheet" href="../css/infinitely-themes.css" />
+    <link rel="stylesheet" href="../global/infinitely.css" />
+    <link rel="stylesheet" href="../global/global.css" />
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../global/global-rules.css" />
+    
+    
+    
+
+    <link rel="stylesheet" href="../css/playground.css" />
+
+    
+    <meta name="fatem-api-url" content="https://script.google.com/macros/s/AKfycby7V2UE2yMMIiBqSUGTesFpCXe0kxbGjeoO9ZPsm0MK0ti3lErjGGCOGQOiyxUB2i-B/exec">
+
+
+      
+      </head>
+      <body
+        id="i9my"
+      >
+        
+        <div v-scope="labState" class="api-lab" v-on:vue:mounted="init">
+  <header class="lab-header">
+    <a class="lab-brand" href="index.html"><span class="lab-mark">F</span> Fatem API lab</a>
+    <nav aria-label="Lab navigation">
+      <a href="index.html">Storefront</a>
+      <a href="pages/fatem-admin.html">Control room</a>
+      <a href="pages/admin.html">Operations</a>
+    </nav>
+  </header>
+
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-eyebrow">Developer surface</p>
+      <h1>See exactly what the storefront sees.</h1>
+      <p>Every call below goes to the same deployed Apps Script endpoint. Requests use simple POST with a JSON string body; the server recalculates money and never trusts browser totals.</p>
+    </section>
+
+    <section class="lab-grid">
+      <form class="lab-request" v-on:submit.prevent="run">
+        <h2>Request</h2>
+        <label>Action
+          <select v-model="action" v-on:change="loadExample">
+            <option value="api.info">api.info</option>
+            <option value="store.health">store.health</option>
+            <option value="store.config">store.config</option>
+            <option value="catalog.categories">catalog.categories</option>
+            <option value="catalog.products">catalog.products</option>
+            <option value="catalog.all">catalog.all</option>
+            <option value="catalog.product">catalog.product</option>
+            <option value="coupon.info">coupon.info</option>
+            <option value="order.lookup">order.lookup</option>
+          </select>
+        </label>
+        <label>Parameters (JSON)
+          <textarea rows="9" v-model="paramsText" spellcheck="false" aria-label="Request parameters JSON"></textarea>
+        </label>
+        <div class="lab-actions">
+          <button class="no-drop" type="submit" v-bind:disabled="busy" v-text="busy ? 'Calling…' : 'Run request'"></button>
+          <button type="button" class="quiet" v-on:click="loadExample">Reset example</button>
+        </div>
+        <p class="lab-message no-drop" v-text="message"></p>
+        <div class="lab-note">
+          <strong>Transport rule</strong>
+          <code>POST · text/plain · JSON string body · redirect: follow</code>
+          <span>No custom headers, no Authorization header, no cookies.</span>
+        </div>
+      </form>
+
+      <section class="lab-response">
+        <div class="lab-response-head">
+          <h2>Response</h2>
+          <span class="lab-status no-drop" v-bind:class="{ error: hasError }" v-text="statusLabel"></span>
+        </div>
+        <pre class="no-drop" v-text="responseText"></pre>
+      </section>
+    </section>
+  </main>
+
+  <footer class="lab-footer"><span>Fatem · free-first stack</span><span>Google Sheets + Apps Script</span></footer>
+</div>
+
+      
+        
+
+        <script src="../global/global.js"></script>
+        <script src="../libs/js/infinitely.js" ></script>
+<script src="../libs/js/dev.js" ></script>
+<script src="../libs/js/gsap.min.js" ></script>
+<script src="../libs/js/scrollTrigger.js" ></script>
+<script src="../libs/js/splitText.js" ></script>
+<script src="../js/motions/playground.js" ></script>
+<script src="../js/playground.js" ></script>
+<script src="../libs/js/initGsap.js" ></script>
+<script src="../libs/js/auto-animate.js" ></script>
+<script src="../libs/js/petite-vue-animated.js" ></script>
+<script src="../libs/js/pVuePlugins.js" ></script>
+<script src="../libs/js/p-vue.js" ></script>
+<script src="../libs/js/initPVue.js" ></script>
+
+          </body>
+          </html>
+          

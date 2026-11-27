@@ -1,0 +1,158 @@
+
+        @font-face {
+          font-family: "alexandria-100";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9r7T6bHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 100;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9r7T6bHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 100;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-200";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7TqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 200;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7TqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 200;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-300";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9qlTqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 300;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9qlTqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 300;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-500";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9rJTqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 500;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9rJTqbHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 500;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-600";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9olSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 600;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9olSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 600;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-700";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9ocSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 700;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9ocSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 700;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-800";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7SabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 800;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7SabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 800;
+          font-style: normal;
+        }
+      
+
+
+
+        @font-face {
+          font-family: "alexandria-900";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9pSSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 900;
+          font-style: normal;
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria";
+          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9pSSabHHJ8BRq0b.ttf");
+          font-display: swap;
+          font-weight: 900;
+          font-style: normal;
+        }
+      
