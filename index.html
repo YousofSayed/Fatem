@@ -9,10 +9,10 @@
         
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Fatem" />
-    <meta name="description" content="A small, intentional catalogue from Fatem with clear EGP prices and cash on delivery." />
-    <meta name="keywords" content="Fatem, Egypt, ecommerce, fashion" />
-    <title>Fatem | Considered essentials from Alexandria</title>
+    <meta name="author" content="[redacted]" />
+    <meta name="description" content="Fatem - considered fashion from Alexandria. Shop the collection with cash on delivery." />
+    <meta name="keywords" content="Fatem, Egypt, fashion, ecommerce" />
+    <title>Fatem | Egyptian Fashion</title>
     <link
       rel="icon"
       href="./logo.png"
@@ -42,54 +42,54 @@
         <div v-scope="storefrontState" v-on:vue:mounted="init" class="storefront" data-gjs-type="block">
   <div v-if="view === 'shop'" class="announce" data-gjs-type="block">
     <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">FATEM / EGYPT</span>
-    <span v-text="providerLabel" class="no-drop drop" data-gjs-tagName="span"></span>
+    <span v-text="providerLabel" class="no-drop" data-gjs-tagName="span" data-gjs-type="text">Cash on delivery</span>
     <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">PRICES IN EGP</span>
   </div>
 
-  <header class="site-header" data-gjs-tagName="header">
-    <a href="#" v-on:click.prevent="goShop" aria-label="Fatem home" class="brand" data-gjs-type="link">
+  <header class="site-header" data-gjs-tagName="header" data-gjs-type="text">
+    <a href="#" v-on:click.prevent="goShop" aria-label="Fatem home" class="brand sf-link" data-gjs-type="link">
       <span class="brand-mark" data-gjs-tagName="span" data-gjs-type="text">F</span>
       <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Fatem</span>
     </a>
     <nav aria-label="Store navigation" class="site-nav" data-gjs-tagName="nav" data-gjs-type="text">
-      <a href="#" v-on:click.prevent="goShop" v-bind:class="{ current: view === 'shop' }" data-gjs-type="link">Shop</a>
-      <a href="#" v-on:click.prevent="openCart" v-bind:class="{ current: view === 'checkout' }" data-gjs-type="link">Checkout</a>
+      <a href="#" v-on:click.prevent="goShop" v-bind:class="{ current: view === 'shop' }" class="sf-link" data-gjs-type="link">Shop</a>
+      <a href="#" v-on:click.prevent="openCart" v-bind:class="{ current: view === 'checkout' }" class="sf-link" data-gjs-type="link">Your order</a>
     </nav>
-    <button type="button" v-on:click="openCart" class="cart-button" data-gjs-tagName="button">
-      Basket <span v-text="cart.length" class="cart-count no-drop drop" data-gjs-tagName="span"></span>
+    <button type="button" v-on:click="openCart" class="cart-button" data-gjs-tagName="button" data-gjs-type="text">
+      Basket <span v-text="cart.length" class="cart-count no-drop" data-gjs-tagName="span" data-gjs-type="text">0</span>
     </button>
   </header>
 
   <main v-if="view === 'shop'" data-gjs-tagName="main">
     <section class="hero" data-gjs-type="section">
-      <div class="hero-copy" data-gjs-type="block">
+      <div class="hero-copy copy-stack" data-gjs-type="block">
         <p class="eyebrow" data-gjs-type="text">From Alexandria</p>
-        <h1 class="p-10" data-gjs-tagName="h1" data-gjs-type="heading">Considered essentials, honestly priced.</h1>
-        <p class="hero-text" data-gjs-type="text">A small Fatem catalogue with clear EGP prices and cash on delivery. Browse the collection and pay when your order arrives.</p>
+        <h1 class="p-10" data-gjs-tagName="h1" data-gjs-type="heading">Considered pieces for everyday.</h1>
+        <p class="hero-text" data-gjs-type="text">A small Fatem collection of comfortable staples for work, home and the in-between. Choose your size, add it to your basket, and pay when your parcel arrives.</p>
         <button type="button" v-on:click="goShopSection" class="primary-button hero-cta" data-gjs-tagName="button" data-gjs-type="text">Shop the collection</button>
       </div>
       <div aria-hidden="true" class="hero-art" data-gjs-type="block">
         <div class="art-panel" data-gjs-type="block">
           <span class="art-index" data-gjs-tagName="span" data-gjs-type="text">01 / FATEM</span>
           <span class="art-word" data-gjs-tagName="span" data-gjs-type="text">FATEM</span>
-          <span class="art-note" data-gjs-tagName="span" data-gjs-type="text">ROSE / WHITE / BLACK</span>
+          <span class="art-note" data-gjs-tagName="span" data-gjs-type="text">EVERYDAY ESSENTIALS</span>
         </div>
       </div>
     </section>
 
     <section aria-label="Store promises" class="promise-strip" data-gjs-type="section">
-      <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Server-checked prices</span>
+      <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Made for everyday</span>
       <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Cash on delivery</span>
       <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">No hidden fees</span>
     </section>
 
     <section id="shop" class="catalog-section" data-gjs-type="section">
       <div class="section-head" data-gjs-type="block">
-        <div class="inf-block p-10" data-gjs-type="block">
+        <div class="copy-stack" data-gjs-type="block">
           <p class="eyebrow" data-gjs-type="text">The collection</p>
           <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Shop all pieces</h2>
         </div>
-        <p v-text="catalogStatus" class="section-status no-drop" data-gjs-type="text">Insert your text here</p>
+        <p v-text="catalogStatus" class="section-status no-drop" data-gjs-type="text">Loading catalogue</p>
       </div>
 
       <div class="catalog-layout" data-gjs-type="block">
@@ -97,32 +97,171 @@
           <p class="aside-label" data-gjs-type="text">Categories</p>
           <div role="group" aria-label="Filter by category" class="filters" data-gjs-type="block">
             <button type="button" v-bind:class="['filter', { active: activeCategory === '' }]" v-on:click="selectCategory('')" class="p-10" data-gjs-tagName="button" data-gjs-type="text">All</button>
-            <button type="button" v-for="category in categories" v-bind:key="category.id" v-bind:class="['filter', { active: activeCategory === category.id }]" v-on:click="selectCategory(category.id)" v-text="category.name" class="no-drop drop" data-gjs-tagName="button"></button>
+            <button type="button" v-for="category in categories" v-bind:key="category.id" v-bind:class="['filter', { active: activeCategory === category.id }]" v-on:click="selectCategory(category.id)" v-text="category.name" class="no-drop" data-gjs-tagName="button" data-gjs-type="text">Category</button>
           </div>
-          <p class="aside-note" data-gjs-type="text">Prices are confirmed by the server before an order is placed.</p>
+          <p class="aside-note" data-gjs-type="text">Choose a category to find your fit.</p>
         </aside>
 
         <div class="product-grid" data-gjs-type="block">
           <article v-for="(product, index) in products" v-bind:key="product.id" class="product-card" data-gjs-tagName="article">
             <div class="product-media" data-gjs-type="block">
               <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-if="firstImage(product)" v-bind:src="firstImage(product)" v-bind:alt="product.title" loading="lazy" data-gjs-type="image" data-gjs-void="true">
-              <span v-else="" v-text="initials(product.title)" class="media-fallback no-drop drop" data-gjs-tagName="span"></span>
+              <span v-else="" v-text="initials(product.title)" class="media-fallback no-drop" data-gjs-tagName="span" data-gjs-type="text">F</span>
               <span v-if="isNew(product)" class="product-tag" data-gjs-tagName="span" data-gjs-type="text">New</span>
-              <span v-text="('0' + (index + 1)).slice(-2)" class="card-index no-drop drop" data-gjs-tagName="span"></span>
+              <span v-text="('0' + (index + 1)).slice(-2)" class="card-index no-drop" data-gjs-tagName="span" data-gjs-type="text">01</span>
             </div>
-            <div class="product-info" data-gjs-type="block">
-              <h3 v-text="product.title" class="no-drop" data-gjs-tagName="h3" data-gjs-type="heading"></h3>
-              <p v-text="firstVariant(product).sku || 'Fatem'" class="sku no-drop" data-gjs-type="text">Insert your text here</p>
+            <div class="product-info copy-stack" data-gjs-type="block">
+              <h3 v-text="product.title" class="no-drop" data-gjs-tagName="h3" data-gjs-type="heading">Product title</h3>
+              <p v-text="firstVariant(product).sku || 'Fatem'" class="sku no-drop" data-gjs-type="text">SKU</p>
               <div class="product-foot" data-gjs-type="block">
-                <strong v-text="money(firstVariant(product).price_minor)" class="no-drop drop" data-gjs-tagName="strong"></strong>
+                <strong v-text="money(firstVariant(product).price_minor)" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text">EGP 0.00</strong>
                 <button type="button" v-on:click="add(product)" class="add-button" data-gjs-tagName="button" data-gjs-type="text">Add to basket</button>
               </div>
             </div>
           </article>
           <div v-if="!products.length && !loading" class="empty-catalog" data-gjs-type="block">
-            <p v-text="emptyMessage" class="no-drop" data-gjs-type="text">Insert your text here</p>
+            <p v-text="emptyMessage" class="no-drop" data-gjs-type="text">No items yet</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="sf-editorial" data-gjs-type="section">
+      <div class="sf-editorial-copy copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Everyday pieces</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Made to be worn, not just stored.</h2>
+        <p class="sf-editorial-text" data-gjs-type="text">Soft fabrics, simple cuts and details that stay with you. Each piece is chosen for the way it fits into a real week, not just a photograph.</p>
+        <button type="button" v-on:click="goShopSection" class="sf-outline-button" data-gjs-tagName="button" data-gjs-type="text">Explore the collection</button>
+      </div>
+      <div aria-hidden="true" class="sf-editorial-art" data-gjs-type="block">
+        <span class="sf-editorial-index" data-gjs-tagName="span" data-gjs-type="text">02 / FATEM</span>
+        <span class="sf-editorial-word" data-gjs-tagName="span" data-gjs-type="text">FATEM</span>
+        <span class="sf-editorial-note" data-gjs-tagName="span" data-gjs-type="text">Comfort you can keep</span>
+      </div>
+    </section>
+
+    <section aria-label="Why shop with Fatem" class="sf-values" data-gjs-type="section">
+      <article class="sf-value copy-stack" data-gjs-tagName="article">
+        <span class="sf-value-num" data-gjs-tagName="span" data-gjs-type="text">01</span>
+        <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Comfort first</h3>
+        <p class="p-10" data-gjs-type="text">Fabrics that feel easy from morning to night.</p>
+      </article>
+      <article class="sf-value copy-stack" data-gjs-tagName="article">
+        <span class="sf-value-num" data-gjs-tagName="span" data-gjs-type="text">02</span>
+        <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Pay on delivery</h3>
+        <p class="p-10" data-gjs-type="text">Pay the courier when your parcel arrives. No card needed.</p>
+      </article>
+      <article class="sf-value copy-stack" data-gjs-tagName="article">
+        <span class="sf-value-num" data-gjs-tagName="span" data-gjs-type="text">03</span>
+        <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Alexandria dispatch</h3>
+        <p class="p-10" data-gjs-type="text">Packed with care and handed to the courier.</p>
+      </article>
+      <article class="sf-value copy-stack" data-gjs-tagName="article">
+        <span class="sf-value-num" data-gjs-tagName="span" data-gjs-type="text">04</span>
+        <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Help when you need it</h3>
+        <p class="p-10" data-gjs-type="text">Questions about size or delivery? Message us and we will reply.</p>
+      </article>
+    </section>
+
+    <section class="sf-steps" data-gjs-type="section">
+      <div class="sf-section-heading copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Simple by design</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Three steps to your door.</h2>
+      </div>
+      <div class="sf-step-grid" data-gjs-type="block">
+        <article class="sf-step copy-stack" data-gjs-tagName="article">
+          <span class="sf-step-num" data-gjs-tagName="span" data-gjs-type="text">01</span>
+          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Choose</h3>
+          <p class="p-10" data-gjs-type="text">Pick a piece and check the size guide.</p>
+        </article>
+        <article class="sf-step copy-stack" data-gjs-tagName="article">
+          <span class="sf-step-num" data-gjs-tagName="span" data-gjs-type="text">02</span>
+          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Confirm</h3>
+          <p class="p-10" data-gjs-type="text">We call to confirm your address before dispatch.</p>
+        </article>
+        <article class="sf-step copy-stack" data-gjs-tagName="article">
+          <span class="sf-step-num" data-gjs-tagName="span" data-gjs-type="text">03</span>
+          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Receive</h3>
+          <p class="p-10" data-gjs-type="text">Pay cash on delivery and keep the receipt from the courier.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sf-story" data-gjs-type="section">
+      <div aria-hidden="true" class="sf-story-art" data-gjs-type="block">
+        <span class="sf-story-word" data-gjs-tagName="span" data-gjs-type="text">FATEM</span>
+        <span class="sf-story-sub" data-gjs-tagName="span" data-gjs-type="text">EVERYDAY ESSENTIALS</span>
+      </div>
+      <div class="sf-story-copy copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Our note</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Small catalogue, clear promises.</h2>
+        <p class="sf-story-text" data-gjs-type="text">Fatem began with a simple idea: good pieces, honest prices, and shopping that feels calm. We keep the collection small so every item gets attention.</p>
+        <div class="sf-story-stats" data-gjs-type="block">
+          <div class="sf-stat" data-gjs-type="block"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">3</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">steps to your door</span></div>
+          <div class="sf-stat" data-gjs-type="block"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">EGP</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">prices in pounds</span></div>
+          <div class="sf-stat" data-gjs-type="block"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">Cash</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">pay on delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sf-reviews" data-gjs-type="section">
+      <div class="sf-section-heading copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Kind words</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">From the people who wear it.</h2>
+      </div>
+      <div class="sf-review-grid" data-gjs-type="block">
+        <blockquote class="sf-review copy-stack" data-gjs-tagName="blockquote">
+          <p class="p-10" data-gjs-type="text">Clear pricing and a quick confirmation call. The parcel arrived exactly as described.</p>
+          <footer class="sf-review-foot" data-gjs-tagName="footer"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">M. A.</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Alexandria</span></footer>
+        </blockquote>
+        <blockquote class="sf-review copy-stack" data-gjs-tagName="blockquote">
+          <p class="p-10" data-gjs-type="text">The fabric is softer than expected and the fit was just right. Paying on delivery made it easy.</p>
+          <footer class="sf-review-foot" data-gjs-tagName="footer"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">S. H.</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Cairo</span></footer>
+        </blockquote>
+        <blockquote class="sf-review copy-stack" data-gjs-tagName="blockquote">
+          <p class="p-10" data-gjs-type="text">Small collection, but every piece feels considered. I will be ordering again.</p>
+          <footer class="sf-review-foot" data-gjs-tagName="footer"><strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">N. E.</strong><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Giza</span></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="sf-faq" data-gjs-type="section">
+      <div class="sf-section-heading copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Good to know</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Common questions.</h2>
+      </div>
+      <div class="sf-faq-grid" data-gjs-type="block">
+        <details class="sf-faq-item copy-stack" data-gjs-tagName="details" data-gjs-type="text">
+          <summary class="sf-faq-q" data-gjs-tagName="summary" data-gjs-type="text">How do I pay?</summary>
+          <p class="p-10" data-gjs-type="text">You pay the courier when the parcel arrives.</p>
+        </details>
+        <details class="sf-faq-item copy-stack" data-gjs-tagName="details" data-gjs-type="text">
+          <summary class="sf-faq-q" data-gjs-tagName="summary" data-gjs-type="text">When is my order confirmed?</summary>
+          <p class="p-10" data-gjs-type="text">We call to confirm your size, address and delivery details before dispatch.</p>
+        </details>
+        <details class="sf-faq-item copy-stack" data-gjs-tagName="details" data-gjs-type="text">
+          <summary class="sf-faq-q" data-gjs-tagName="summary" data-gjs-type="text">Are prices final?</summary>
+          <p class="p-10" data-gjs-type="text">Yes. The total shown in your basket is what you pay, including delivery.</p>
+        </details>
+        <details class="sf-faq-item copy-stack" data-gjs-tagName="details" data-gjs-type="text">
+          <summary class="sf-faq-q" data-gjs-tagName="summary" data-gjs-type="text">Where do you deliver?</summary>
+          <p class="p-10" data-gjs-type="text">We deliver across Egypt. Enter your governorate and city at the basket step.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="sf-newsletter" data-gjs-type="section">
+      <div class="sf-newsletter-copy copy-stack" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Stay close</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">First look at new pieces.</h2>
+        <p class="p-10" data-gjs-type="text">Join the list for updates from Fatem. No noise, no spam.</p>
+      </div>
+      <div class="sf-newsletter-form" data-gjs-type="block">
+        <label class="field" data-gjs-type="label">Your email
+          <input type="email" name="default-name" placeholder="name@example.com" class="sf-input" data-gjs-type="input" data-gjs-void="true">
+        </label>
+        <button type="button" class="sf-primary-button" data-gjs-tagName="button" data-gjs-type="text">Join the list</button>
+        <p class="sf-newsletter-note" data-gjs-type="text">We only send when there is something worth sharing.</p>
       </div>
     </section>
   </main>
@@ -130,80 +269,80 @@
   <main v-if="view === 'checkout'" data-gjs-tagName="main">
     <section class="checkout-section" data-gjs-type="section">
       <div class="checkout-head" data-gjs-type="block">
-        <div class="inf-block p-10" data-gjs-type="block">
+        <div class="copy-stack" data-gjs-type="block">
           <p class="eyebrow" data-gjs-type="text">Final step</p>
-          <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Checkout</h2>
+          <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Your order</h2>
         </div>
         <button type="button" v-on:click="goShop" class="back-link" data-gjs-tagName="button" data-gjs-type="text">Back to shop</button>
       </div>
 
       <div class="checkout-grid" data-gjs-type="block">
         <aside class="summary-card" data-gjs-tagName="aside">
-          <div class="summary-head" data-gjs-type="block">
+          <div class="summary-head copy-stack" data-gjs-type="block">
             <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Your basket</h3>
-            <span v-text="cart.length + ' item(s)'" class="no-drop drop" data-gjs-tagName="span"></span>
+            <span v-text="cart.length + ' item(s)'" class="no-drop" data-gjs-tagName="span" data-gjs-type="text">0</span>
           </div>
-          <ul class="cart-lines" data-gjs-tagName="ul">
-            <li v-for="line in cart" v-bind:key="line.variant_id" data-gjs-tagName="li">
-              <span v-text="line.product_title" class="line-title no-drop drop" data-gjs-tagName="span"></span>
-              <span class="line-controls" data-gjs-tagName="span">
+          <ul class="cart-lines" data-gjs-tagName="ul" data-gjs-type="text">
+            <li v-for="line in cart" v-bind:key="line.variant_id" class="p-10" data-gjs-tagName="li" data-gjs-type="text">
+              <span v-text="line.product_title" class="line-title no-drop" data-gjs-tagName="span" data-gjs-type="text">Product title</span>
+              <span class="line-controls" data-gjs-tagName="span" data-gjs-type="text">
                 <button type="button" v-on:click="decrease(line)" aria-label="Decrease quantity" class="qty" data-gjs-tagName="button" data-gjs-type="text">-</button>
-                <span v-text="line.quantity" class="no-drop drop" data-gjs-tagName="span"></span>
+                <span v-text="line.quantity" class="no-drop" data-gjs-tagName="span" data-gjs-type="text">0</span>
                 <button type="button" v-on:click="increase(line)" aria-label="Increase quantity" class="qty" data-gjs-tagName="button" data-gjs-type="text">+</button>
               </span>
-              <strong v-text="money(line.line_total_minor)" class="no-drop drop" data-gjs-tagName="strong"></strong>
+              <strong v-text="money(line.line_total_minor)" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text">EGP 0.00</strong>
               <button type="button" v-on:click="remove(line)" aria-label="Remove item" class="remove" data-gjs-tagName="button" data-gjs-type="text">x</button>
             </li>
             <li v-if="!cart.length" class="empty-line" data-gjs-tagName="li" data-gjs-type="text">Your basket is empty.</li>
           </ul>
 
           <label class="field" data-gjs-type="label">Coupon code
-            <input type="text" name="default-name" placeholder="Optional" v-model.trim="coupon" data-gjs-type="input" data-gjs-void="true">
+            <input type="text" name="default-name" placeholder="FATEM10" v-model.trim="coupon" class="sf-input" data-gjs-type="input" data-gjs-void="true">
           </label>
           <button type="button" v-on:click="refreshQuote" class="quiet-button" data-gjs-tagName="button" data-gjs-type="text">Update total</button>
 
           <dl v-if="quote" class="totals" data-gjs-tagName="dl">
-            <div class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Subtotal</dt><dd v-text="money(quote.totals.subtotal_minor)" class="no-drop drop" data-gjs-tagName="dd"></dd></div>
-            <div v-if="quote.totals.discount_minor" class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Discount</dt><dd v-text="'- ' + money(quote.totals.discount_minor)" class="no-drop drop" data-gjs-tagName="dd"></dd></div>
-            <div class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Shipping</dt><dd v-text="money(quote.totals.shipping_minor)" class="no-drop drop" data-gjs-tagName="dd"></dd></div>
-            <div class="grand" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Total</dt><dd v-text="money(quote.totals.total_minor)" class="no-drop drop" data-gjs-tagName="dd"></dd></div>
+            <div class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Subtotal</dt><dd v-text="money(quote.totals.subtotal_minor)" class="no-drop" data-gjs-tagName="dd" data-gjs-type="text">EGP 0.00</dd></div>
+            <div v-if="quote.totals.discount_minor" class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Discount</dt><dd v-text="'- ' + money(quote.totals.discount_minor)" class="no-drop" data-gjs-tagName="dd" data-gjs-type="text">EGP 0.00</dd></div>
+            <div class="inf-block p-10" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Shipping</dt><dd v-text="money(quote.totals.shipping_minor)" class="no-drop" data-gjs-tagName="dd" data-gjs-type="text">EGP 0.00</dd></div>
+            <div class="grand" data-gjs-type="block"><dt class="p-10" data-gjs-tagName="dt" data-gjs-type="text">Total</dt><dd v-text="money(quote.totals.total_minor)" class="no-drop" data-gjs-tagName="dd" data-gjs-type="text">EGP 0.00</dd></div>
           </dl>
         </aside>
 
-        <form v-on:submit.prevent="checkout" class="details-card" data-gjs-tagName="form">
+        <form v-on:submit.prevent="checkout" class="details-card form-column" data-gjs-tagName="form">
           <div class="form-step" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">01</span><h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Delivery details</h3></div>
           <div class="field-row" data-gjs-type="block">
             <label class="field" data-gjs-type="label">Full name
-              <input type="text" name="default-name" placeholder="Insert text here" v-model.trim="fullName" required autocomplete="name" data-gjs-type="input" data-gjs-void="true">
+              <input type="text" name="default-name" placeholder="Full name" v-model.trim="fullName" required autocomplete="name" class="sf-input" data-gjs-type="input" data-gjs-void="true">
             </label>
             <label class="field" data-gjs-type="label">Phone
-              <input type="tel" name="default-name" placeholder="01xxxxxxxxx" v-model.trim="phone" required autocomplete="tel" data-gjs-type="input" data-gjs-void="true">
+              <input type="tel" name="default-name" placeholder="01012345678" v-model.trim="phone" required autocomplete="tel" class="sf-input" data-gjs-type="input" data-gjs-void="true">
             </label>
           </div>
           <label class="field" data-gjs-type="label">Email
-            <input type="email" name="default-name" placeholder="Optional" v-model.trim="email" autocomplete="email" data-gjs-type="input" data-gjs-void="true">
+            <input type="email" name="default-name" placeholder="name@example.com" v-model.trim="email" autocomplete="email" class="sf-input" data-gjs-type="input" data-gjs-void="true">
           </label>
           <div class="form-step second" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">02</span><h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading">Address</h3></div>
           <div class="field-row" data-gjs-type="block">
             <label class="field" data-gjs-type="label">Governorate
-              <input type="text" name="default-name" placeholder="Insert text here" v-model.trim="governorate" required data-gjs-type="input" data-gjs-void="true">
+              <input type="text" name="default-name" placeholder="Cairo" v-model.trim="governorate" required class="sf-input" data-gjs-type="input" data-gjs-void="true">
             </label>
             <label class="field" data-gjs-type="label">City
-              <input type="text" name="default-name" placeholder="Insert text here" v-model.trim="city" required data-gjs-type="input" data-gjs-void="true">
+              <input type="text" name="default-name" placeholder="Nasr City" v-model.trim="city" required class="sf-input" data-gjs-type="input" data-gjs-void="true">
             </label>
           </div>
           <label class="field" data-gjs-type="label">Street address
-            <input type="text" name="default-name" placeholder="Insert text here" v-model.trim="street" required autocomplete="street-address" data-gjs-type="input" data-gjs-void="true">
+            <input type="text" name="default-name" placeholder="12 Tariq Road" v-model.trim="street" required autocomplete="street-address" class="sf-input" data-gjs-type="input" data-gjs-void="true">
           </label>
           <label class="field" data-gjs-type="label">Building / flat
-            <input type="text" name="default-name" placeholder="Optional" v-model.trim="building" data-gjs-type="input" data-gjs-void="true">
+            <input type="text" name="default-name" placeholder="Flat 4, floor 2" v-model.trim="building" class="sf-input" data-gjs-type="input" data-gjs-void="true">
           </label>
-          <button type="submit" v-bind:disabled="!cart.length || submitting" v-text="submitLabel" class="primary-button no-drop drop" data-gjs-tagName="button"></button>
-          <p v-text="message" class="form-message no-drop" data-gjs-type="text">Insert your text here</p>
+          <button type="submit" v-bind:disabled="!cart.length || submitting" v-text="submitLabel" class="primary-button no-drop" data-gjs-tagName="button" data-gjs-type="text">Place order</button>
+          <p v-text="message" class="form-message no-drop" data-gjs-type="text">Status message</p>
           <div v-if="order" class="order-result" data-gjs-type="block">
-            <strong v-text="'Order ' + order.order_number" class="no-drop drop" data-gjs-tagName="strong"></strong>
-            <span v-text="'Status: ' + order.status + ' / Payment: ' + order.payment_status" class="no-drop drop" data-gjs-tagName="span"></span>
-            <span v-text="money(order.total_minor)" class="no-drop drop" data-gjs-tagName="span"></span>
+            <strong v-text="'Order ' + order.order_number" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text">FAT-0001</strong>
+            <span v-text="'Status: ' + order.status + ' / Payment: ' + order.payment_status" class="no-drop" data-gjs-tagName="span" data-gjs-type="text">pending</span>
+            <span v-text="money(order.total_minor)" class="no-drop" data-gjs-tagName="span" data-gjs-type="text">EGP 0.00</span>
           </div>
         </form>
       </div>
@@ -212,9 +351,9 @@
 
   <footer class="site-footer" data-gjs-tagName="footer" data-gjs-type="text">
     <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Fatem. All rights reserved.</span>
-    <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Rose. White. Black.</span>
   </footer>
 </div>
+
       
         
 

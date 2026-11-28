@@ -9,7 +9,7 @@
         
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Fatem" />
+    <meta name="author" content="[redacted]" />
     <meta name="description" content="Inspect the live Fatem Apps Script API contract and try safe public reads." />
     <meta name="keywords" content="Fatem, API, ecommerce, fashion" />
     <title>Fatem API Lab</title>
@@ -39,65 +39,65 @@
         id="i9my"
       >
         
-        <div v-scope="labState" class="api-lab" v-on:vue:mounted="init">
-  <header class="lab-header">
-    <a class="lab-brand" href="index.html"><span class="lab-mark">F</span> Fatem API lab</a>
-    <nav aria-label="Lab navigation">
-      <a href="index.html">Storefront</a>
-      <a href="pages/fatem-admin.html">Control room</a>
-      <a href="pages/admin.html">Operations</a>
+        <div v-scope="labState" v-on:vue:mounted="init" class="api-lab" data-gjs-type="block">
+  <header class="lab-header" data-gjs-tagName="header" data-gjs-type="text">
+    <a href="../index.html" id="i5ipc2h" class="lab-brand" data-gjs-type="link"><span class="lab-mark" data-gjs-tagName="span" data-gjs-type="text">F</span> Fatem API lab</a>
+    <nav aria-label="Lab navigation" class="p-10" data-gjs-tagName="nav" data-gjs-type="text">
+      <a href="../index.html" id="iti1xdh" data-gjs-type="link">Storefront</a>
+      <a href="fatem-admin.html" id="in786ej" data-gjs-type="link">Control room</a>
+      <a href="admin.html" id="iqhaiib" data-gjs-type="link">Operations</a>
     </nav>
   </header>
 
-  <main class="lab-main">
-    <section class="lab-intro">
-      <p class="lab-eyebrow">Developer surface</p>
-      <h1>See exactly what the storefront sees.</h1>
-      <p>Every call below goes to the same deployed Apps Script endpoint. Requests use simple POST with a JSON string body; the server recalculates money and never trusts browser totals.</p>
+  <main class="lab-main" data-gjs-tagName="main">
+    <section class="lab-intro" data-gjs-type="section">
+      <p class="lab-eyebrow" data-gjs-type="text">Developer surface</p>
+      <h1 class="p-10" data-gjs-tagName="h1" data-gjs-type="heading">See exactly what the storefront sees.</h1>
+      <p class="p-10" data-gjs-type="text">Every call below goes to the same deployed Apps Script endpoint. Requests use simple POST with a JSON string body; the server recalculates money and never trusts browser totals.</p>
     </section>
 
-    <section class="lab-grid">
-      <form class="lab-request" v-on:submit.prevent="run">
-        <h2>Request</h2>
-        <label>Action
-          <select v-model="action" v-on:change="loadExample">
-            <option value="api.info">api.info</option>
-            <option value="store.health">store.health</option>
-            <option value="store.config">store.config</option>
-            <option value="catalog.categories">catalog.categories</option>
-            <option value="catalog.products">catalog.products</option>
-            <option value="catalog.all">catalog.all</option>
-            <option value="catalog.product">catalog.product</option>
-            <option value="coupon.info">coupon.info</option>
-            <option value="order.lookup">order.lookup</option>
+    <section class="lab-grid" data-gjs-type="section">
+      <form v-on:submit.prevent="run" class="lab-request form-column" data-gjs-tagName="form">
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Request</h2>
+        <label data-gjs-type="label">Action
+          <select v-model="action" v-on:change="loadExample" class="p-10" data-gjs-tagName="select" data-gjs-type="text">
+            <option value="api.info" class="p-10" data-gjs-tagName="option" data-gjs-type="text">api.info</option>
+            <option value="store.health" class="p-10" data-gjs-tagName="option" data-gjs-type="text">store.health</option>
+            <option value="store.config" class="p-10" data-gjs-tagName="option" data-gjs-type="text">store.config</option>
+            <option value="catalog.categories" class="p-10" data-gjs-tagName="option" data-gjs-type="text">catalog.categories</option>
+            <option value="catalog.products" class="p-10" data-gjs-tagName="option" data-gjs-type="text">catalog.products</option>
+            <option value="catalog.all" class="p-10" data-gjs-tagName="option" data-gjs-type="text">catalog.all</option>
+            <option value="catalog.product" class="p-10" data-gjs-tagName="option" data-gjs-type="text">catalog.product</option>
+            <option value="coupon.info" class="p-10" data-gjs-tagName="option" data-gjs-type="text">coupon.info</option>
+            <option value="order.lookup" class="p-10" data-gjs-tagName="option" data-gjs-type="text">order.lookup</option>
           </select>
         </label>
-        <label>Parameters (JSON)
-          <textarea rows="9" v-model="paramsText" spellcheck="false" aria-label="Request parameters JSON"></textarea>
+        <label data-gjs-type="label">Parameters (JSON)
+          <textarea rows="9" v-model="paramsText" spellcheck="false" aria-label="Request parameters JSON" placeholder="{&quot;page&quot;:1}" class="drop" data-gjs-tagName="textarea"></textarea>
         </label>
-        <div class="lab-actions">
-          <button class="no-drop" type="submit" v-bind:disabled="busy" v-text="busy ? 'Calling…' : 'Run request'"></button>
-          <button type="button" class="quiet" v-on:click="loadExample">Reset example</button>
+        <div class="lab-actions" data-gjs-type="block">
+          <button type="submit" v-bind:disabled="busy" v-text="busy ? 'Calling.' : 'Run request'" class="no-drop" data-gjs-tagName="button" data-gjs-type="text">Run request</button>
+          <button type="button" v-on:click="loadExample" class="quiet" data-gjs-tagName="button" data-gjs-type="text">Reset example</button>
         </div>
-        <p class="lab-message no-drop" v-text="message"></p>
-        <div class="lab-note">
-          <strong>Transport rule</strong>
-          <code>POST · text/plain · JSON string body · redirect: follow</code>
-          <span>No custom headers, no Authorization header, no cookies.</span>
+        <p v-text="message" class="lab-message no-drop" data-gjs-type="text">Status message</p>
+        <div class="lab-note" data-gjs-type="block">
+          <strong class="p-10" data-gjs-tagName="strong" data-gjs-type="text">Transport rule</strong>
+          <code class="p-10" data-gjs-tagName="code" data-gjs-type="text">POST | text/plain | JSON string body | redirect: follow</code>
+          <span class="p-10" data-gjs-tagName="span" data-gjs-type="text">No custom headers, no Authorization header, no cookies.</span>
         </div>
       </form>
 
-      <section class="lab-response">
-        <div class="lab-response-head">
-          <h2>Response</h2>
-          <span class="lab-status no-drop" v-bind:class="{ error: hasError }" v-text="statusLabel"></span>
+      <section class="lab-response" data-gjs-type="section">
+        <div class="lab-response-head" data-gjs-type="block">
+          <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading">Response</h2>
+          <span v-bind:class="{ error: hasError }" v-text="statusLabel" class="lab-status no-drop" data-gjs-tagName="span" data-gjs-type="text">idle</span>
         </div>
-        <pre class="no-drop" v-text="responseText"></pre>
+        <pre v-text="responseText" class="no-drop" data-gjs-tagName="pre" data-gjs-type="text">Response appears here</pre>
       </section>
     </section>
   </main>
 
-  <footer class="lab-footer"><span>Fatem · free-first stack</span><span>Google Sheets + Apps Script</span></footer>
+  <footer class="lab-footer" data-gjs-tagName="footer"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Fatem | free-first stack</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Google Sheets + Apps Script</span></footer>
 </div>
 
       

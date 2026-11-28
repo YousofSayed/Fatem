@@ -9,7 +9,7 @@
         
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Fatem" />
+    <meta name="author" content="[redacted]" />
     <meta name="description" content="The Fatem control room for private store management." />
     <meta name="keywords" content="Fatem, Egypt, ecommerce, fashion" />
     <title>Fatem Control Room | Admin home</title>
@@ -39,99 +39,107 @@
         id="i9my"
       >
         
-        <div v-scope="fatemAdminState" v-on:vue:mounted="init" class="fat-home" data-gjs-type="block">
-  <header class="fat-header" data-gjs-tagName="header" data-gjs-tagname="header">
-    <a href="index.html" aria-label="Fatem storefront" class="fat-brand" data-gjs-type="link">
-      <span class="fat-mark" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">F</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Fatem</span>
+        <div v-scope="fatemAdminState" v-on:vue:mounted="init" class="dashboard-root fat-home" data-gjs-type="block">
+  <header class="fat-header" data-gjs-tagName="header">
+    <a href="../index.html" aria-label="Fatem storefront" class="fat-brand" data-gjs-type="link">
+      <span class="fat-mark" data-gjs-tagName="span" data-gjs-type="text">F</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Fatem</span>
     </a>
-    <nav aria-label="Admin areas" class="fat-nav" data-gjs-tagName="nav" data-gjs-type="text" data-gjs-tagname="nav">
-      <a href="index.html" data-gjs-type="link">Storefront</a>
-      <a href="pages/dashboard.html" data-gjs-type="link">Overview</a>
-      <a href="pages/admin.html" data-gjs-type="link">Operations</a>
-      <a href="pages/playground.html" data-gjs-type="link">API lab</a>
+    <nav aria-label="Admin areas" class="fat-nav" data-gjs-tagName="nav" data-gjs-type="text">
+      <a href="../index.html" class="fat-nav-link" data-gjs-type="link">Storefront</a>
+      <a href="dashboard.html" class="fat-nav-link" data-gjs-type="link">Overview</a>
+      <a href="admin.html" class="fat-nav-link" data-gjs-type="link">Operations</a>
+      <a href="playground.html" class="fat-nav-link" data-gjs-type="link">API lab</a>
     </nav>
     <div class="fat-header-right" data-gjs-type="block">
-      <span v-text="who" class="fat-who no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span>
-      <button type="button" v-if="showApp" v-on:click="logout" class="fat-ghost" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Logout</button>
+      <span class="fat-status no-drop" data-gjs-tagName="span" data-gjs-type="text">Private</span>
+      <span v-text="who" class="fat-who no-drop" data-gjs-tagName="span" data-gjs-type="text">owner@fatem.com</span>
+      <button type="button" v-on:click="logout" class="fat-ghost is-hidden" data-gjs-tagName="button" data-gjs-type="text">Logout</button>
     </div>
   </header>
 
   <section class="fat-hero" data-gjs-type="section">
     <div class="fat-hero-copy" data-gjs-type="block">
       <p class="fat-eyebrow" data-gjs-type="text">Control room</p>
-      <h1 class="p-10" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">Every order, every piece, in one quiet place.</h1>
-      <p class="fat-lede" data-gjs-type="text">Fatem runs on a private Google Sheet and an Apps Script backend. This room gives you the keys without ever exposing the database to the storefront.</p>
-      <div v-if="!showApp" class="fat-hero-actions" data-gjs-type="block">
+      <h1 class="fat-title" data-gjs-tagName="h1" data-gjs-type="heading">One place for every order, every piece.</h1>
+      <p class="fat-lede" data-gjs-type="text">Sign in to review orders, stock, and the tools that keep Fatem running.</p>
+      <div class="fat-hero-actions auth-login-actions" data-gjs-type="block">
         <a href="#fat-login" class="fat-primary" data-gjs-type="link">Admin sign in</a>
-        <a href="index.html" class="fat-secondary" data-gjs-type="link">View storefront</a>
+        <a href="../index.html" class="fat-secondary" data-gjs-type="link">View storefront</a>
       </div>
-      <div v-if="showApp" class="fat-hero-actions" data-gjs-type="block">
-        <a href="pages/admin.html" class="fat-primary" data-gjs-type="link">Open operations →</a>
-        <a href="pages/dashboard.html" class="fat-secondary" data-gjs-type="link">View overview</a>
+      <div class="fat-hero-actions auth-app-actions is-hidden" data-gjs-type="block">
+        <a href="admin.html" class="fat-primary" data-gjs-type="link">Open operations -&gt;</a>
+        <a href="dashboard.html" class="fat-secondary" data-gjs-type="link">View overview</a>
       </div>
     </div>
     <div aria-hidden="true" class="fat-hero-art" data-gjs-type="block">
-      <span aria-hidden="true" class="fat-ring" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">F</span>
-      <span class="fat-word" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">FATEM</span>
-      <span class="fat-caption" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Rose · White · Black</span>
+      <span class="fat-ring" data-gjs-tagName="span" data-gjs-type="text">F</span>
+      <span class="fat-word" data-gjs-tagName="span" data-gjs-type="text">FATEM</span>
+      <span class="fat-caption" data-gjs-tagName="span" data-gjs-type="text">Private / Control room</span>
     </div>
   </section>
 
-  <section id="fat-login" v-if="showLogin" class="fat-login" data-gjs-type="section">
-    <form v-on:submit.prevent="login" class="fat-login-card" data-gjs-tagName="form" data-gjs-tagname="form">
-      <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Enter the control room</h2>
-      <p class="p-10" data-gjs-type="text">Use a store admin account. The password never lives in browser storage.</p>
-      <label data-gjs-type="label">Email<input type="email" name="default-name" placeholder="Insert text here" v-model.trim="email" required autocomplete="username" data-gjs-type="input" data-gjs-void="true"></label>
-      <label data-gjs-type="label">Password<input type="password" name="default-name" placeholder="Insert text here" v-model="password" required minlength="10" autocomplete="current-password" data-gjs-type="input" data-gjs-void="true"></label>
-      <button type="submit" v-bind:disabled="busy" v-text="busy ? 'Opening…' : 'Sign in'" class="no-drop drop" data-gjs-tagName="button" data-gjs-tagname="button"></button>
-      <p v-text="message" class="fat-message no-drop" data-gjs-type="text">Insert your text here</p>
+  <section id="fat-login" class="fat-login" data-gjs-type="section">
+    <form v-on:submit.prevent="login" class="fat-login-card form-column" data-gjs-tagName="form">
+      <p class="fat-eyebrow" data-gjs-type="text">Secure entry</p>
+      <h2 class="fat-login-title" data-gjs-tagName="h2" data-gjs-type="heading">Welcome back</h2>
+      <p class="fat-login-note" data-gjs-type="text">Use your store admin account to open the room.</p>
+      <div class="form-field fat-field" data-gjs-type="block">
+        <label for="fatEmail" class="form-label" data-gjs-type="label">Email</label>
+        <input type="email" name="default-name" placeholder="owner@fatem.com" id="fatEmail" v-model.trim="email" required autocomplete="username" class="form-control fat-input" data-gjs-type="input" data-gjs-void="true">
+      </div>
+      <div class="form-field fat-field" data-gjs-type="block">
+        <label for="fatPassword" class="form-label" data-gjs-type="label">Password</label>
+        <input type="password" name="default-name" placeholder="At least 10 characters" id="fatPassword" v-model="password" required minlength="10" autocomplete="current-password" class="form-control fat-input" data-gjs-type="input" data-gjs-void="true">
+      </div>
+      <button type="submit" v-bind:disabled="busy" v-text="busy ? 'Opening.' : 'Sign in'" class="fat-submit form-submit no-drop" data-gjs-tagName="button" data-gjs-type="text">Sign in</button>
+      <p v-text="message" class="fat-message form-message no-drop" data-gjs-type="text">Status message</p>
     </form>
   </section>
 
-  <main v-if="showApp" class="fat-main" data-gjs-tagName="main" data-gjs-tagname="main">
+  <main class="fat-main is-hidden" data-gjs-tagName="main">
     <section class="fat-section" data-gjs-type="section">
-      <div class="fat-section-head" data-gjs-type="block"><p class="fat-eyebrow" data-gjs-type="text">Choose a desk</p><h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Where would you like to work?</h2></div>
+      <div class="fat-section-head" data-gjs-type="block"><div class="inf-block p-10" data-gjs-type="block"><p class="fat-eyebrow" data-gjs-type="text">Choose a desk</p><h2 class="fat-section-title" data-gjs-tagName="h2" data-gjs-type="heading">Where would you like to work?</h2></div></div>
       <div class="fat-cards" data-gjs-type="block">
-        <a href="pages/dashboard.html" class="fat-card rose" data-gjs-type="link">
-          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">01</span>
-          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">Overview</h3>
-          <p class="p-10" data-gjs-type="text">Catalogue size, revenue, recent orders and low-stock watch in one glance.</p>
-          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Open overview →</span>
+        <a href="dashboard.html" class="fat-card fat-card-rose" data-gjs-type="link">
+          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text">01</span>
+          <h3 class="fat-card-title" data-gjs-tagName="h3" data-gjs-type="heading">Overview</h3>
+          <p class="fat-card-copy" data-gjs-type="text">Catalogue size, revenue, recent orders and low-stock watch in one glance.</p>
+          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text">Open overview -&gt;</span>
         </a>
-        <a href="pages/admin.html" class="fat-card black" data-gjs-type="link">
-          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">02</span>
-          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">Operations</h3>
-          <p class="p-10" data-gjs-type="text">Confirm COD, move orders, adjust stock, manage coupons and run backups.</p>
-          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Open operations →</span>
+        <a href="admin.html" class="fat-card fat-card-black" data-gjs-type="link">
+          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text">02</span>
+          <h3 class="fat-card-title" data-gjs-tagName="h3" data-gjs-type="heading">Operations</h3>
+          <p class="fat-card-copy" data-gjs-type="text">Confirm COD, move orders, adjust stock, manage coupons and run backups.</p>
+          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text">Open operations -&gt;</span>
         </a>
-        <a href="pages/playground.html" class="fat-card light" data-gjs-type="link">
-          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">03</span>
-          <h3 class="p-10" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">API lab</h3>
-          <p class="p-10" data-gjs-type="text">Inspect the live contract and try safe public reads without touching data.</p>
-          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Open API lab →</span>
+        <a href="playground.html" class="fat-card fat-card-light" data-gjs-type="link">
+          <span class="fat-card-index" data-gjs-tagName="span" data-gjs-type="text">03</span>
+          <h3 class="fat-card-title" data-gjs-tagName="h3" data-gjs-type="heading">API lab</h3>
+          <p class="fat-card-copy" data-gjs-type="text">Inspect the live contract and try safe public reads without touching data.</p>
+          <span class="fat-card-link" data-gjs-tagName="span" data-gjs-type="text">Open API lab -&gt;</span>
         </a>
       </div>
     </section>
 
     <section class="fat-section fat-stats" data-gjs-type="section">
-      <div class="fat-metric" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Sheets</span><strong v-text="health.sheetCount" class="no-drop drop" data-gjs-tagName="strong" data-gjs-tagname="strong"></strong><small v-text="health.valid ? 'all valid' : 'needs attention'" class="no-drop drop" data-gjs-tagName="small" data-gjs-tagname="small"></small></div>
-      <div class="fat-metric" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Orders</span><strong v-text="stats.orders" class="no-drop drop" data-gjs-tagName="strong" data-gjs-tagname="strong"></strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">last 14 days</small></div>
-      <div class="fat-metric" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Net revenue</span><strong v-text="stats.revenue" class="no-drop drop" data-gjs-tagName="strong" data-gjs-tagname="strong"></strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">after discounts</small></div>
-      <div class="fat-metric" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Payment</span><strong v-text="providerLabel" class="no-drop drop" data-gjs-tagName="strong" data-gjs-tagname="strong"></strong><small v-text="providerNote" class="no-drop drop" data-gjs-tagName="small" data-gjs-tagname="small"></small></div>
+      <div class="fat-metric" data-gjs-type="block"><span class="fat-metric-label" data-gjs-tagName="span" data-gjs-type="text">Sheets</span><strong v-text="health.sheetCount" class="fat-metric-value no-drop" data-gjs-tagName="strong" data-gjs-type="text">0</strong><small v-text="health.valid ? 'all valid' : 'needs attention'" class="fat-metric-note no-drop" data-gjs-tagName="small" data-gjs-type="text">all valid</small></div>
+      <div class="fat-metric" data-gjs-type="block"><span class="fat-metric-label" data-gjs-tagName="span" data-gjs-type="text">Orders</span><strong v-text="stats.orders" class="fat-metric-value no-drop" data-gjs-tagName="strong" data-gjs-type="text">0</strong><small class="fat-metric-note" data-gjs-tagName="small" data-gjs-type="text">last 14 days</small></div>
+      <div class="fat-metric" data-gjs-type="block"><span class="fat-metric-label" data-gjs-tagName="span" data-gjs-type="text">Net revenue</span><strong v-text="stats.revenue" class="fat-metric-value no-drop" data-gjs-tagName="strong" data-gjs-type="text">0</strong><small class="fat-metric-note" data-gjs-tagName="small" data-gjs-type="text">after discounts</small></div>
+      <div class="fat-metric" data-gjs-type="block"><span class="fat-metric-label" data-gjs-tagName="span" data-gjs-type="text">Payment</span><strong v-text="providerLabel" class="fat-metric-value fat-metric-word no-drop" data-gjs-tagName="strong" data-gjs-type="text">COD</strong><small v-text="providerNote" class="fat-metric-note no-drop" data-gjs-tagName="small" data-gjs-type="text">confirm to capture</small></div>
     </section>
 
     <section class="fat-section fat-recent" data-gjs-type="section">
-      <div inf-class-name="infcls-NTQxMg3385-9156-50" class="fat-section-head infcls-NTQxMg3385-9156-50" data-gjs-type="block"><div inf-class-name="infcls-NTE3MA19451-6170-139" class="inf-block p-10 infcls-NTE3MA19451-6170-139" data-gjs-type="block"><p class="fat-eyebrow" data-gjs-type="text">Pulse</p><h2 id="ikl0xm" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Latest orders</h2></div><a href="pages/admin.html" class="fat-text-link" data-gjs-type="link">All orders →</a></div>
+      <div class="fat-section-head" data-gjs-type="block"><div class="inf-block p-10" data-gjs-type="block"><p class="fat-eyebrow" data-gjs-type="text">Pulse</p><h2 class="fat-section-title" data-gjs-tagName="h2" data-gjs-type="heading">Latest orders</h2></div><a href="admin.html" class="fat-text-link" data-gjs-type="link">All orders -&gt;</a></div>
       <div class="fat-table-wrap" data-gjs-type="block">
-        <table data-gjs-type="table" data-gjs-droppable="[&quot;tbody&quot;,&quot;thead&quot;,&quot;tfoot&quot;]">
-          <thead data-gjs-type="thead" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]"><tr data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Order</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Customer</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Status</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Payment</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Total</th></tr></thead>
+        <table class="fat-table" data-gjs-type="table" data-gjs-droppable="[&quot;tbody&quot;,&quot;thead&quot;,&quot;tfoot&quot;]">
+          <thead data-gjs-type="thead" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]"><tr data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><th class="fat-th" data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Order</th><th class="fat-th" data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Customer</th><th class="fat-th" data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Status</th><th class="fat-th" data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Payment</th><th class="fat-th" data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Total</th></tr></thead>
           <tbody data-gjs-type="tbody" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]">
             <tr v-for="order in orders" v-bind:key="order.id" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]">
-              <td v-text="order.order_number" class="no-drop drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"></td>
-              <td v-text="orderCustomer(order)" class="no-drop drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"></td>
-              <td v-text="order.status" class="no-drop drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"></td>
-              <td v-text="order.payment_status" class="no-drop drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"></td>
-              <td v-text="money(order.total_minor)" class="no-drop drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"></td>
+              <td v-text="order.order_number" class="fat-td no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">FAT-0001</td>
+              <td v-text="orderCustomer(order)" class="fat-td no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Customer name</td>
+              <td v-text="order.status" class="fat-td no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">published</td>
+              <td v-text="order.payment_status" class="fat-td no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">pending</td>
+              <td v-text="money(order.total_minor)" class="fat-td no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">EGP 0.00</td>
             </tr>
             <tr v-if="!orders.length" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><td colspan="5" class="fat-empty" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">No orders yet. The storefront is ready when you are.</td></tr>
           </tbody>
@@ -140,8 +148,9 @@
     </section>
   </main>
 
-  <footer class="fat-footer" data-gjs-tagName="footer" data-gjs-tagname="footer"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">© Fatem</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Private sheets · server prices · webhook truth</span></footer>
+  <footer class="fat-footer" data-gjs-tagName="footer"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">(c) Fatem</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text">Private control room</span></footer>
 </div>
+
       
         
 

@@ -9,7 +9,7 @@
         
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Fatem" />
+    <meta name="author" content="[redacted]" />
     <meta name="description" content="Private Fatem store overview with revenue, orders, products and stock watch." />
     <meta name="keywords" content="Fatem, Egypt, ecommerce, fashion" />
     <title>Fatem Overview | Store dashboard</title>
@@ -39,142 +39,152 @@
         id="i9my"
       >
         
-        <div v-scope="dashboardState" class="dashboard-root">
-  <header class="dash-header">
-    <a class="dash-brand" href="index.html" aria-label="Fatem storefront">
-      <span class="dash-mark">F</span>
-      <span>Fatem <em>Overview</em></span>
+        <div v-scope="dashboardState" class="dashboard-root" data-gjs-type="block">
+  <header class="dash-header" data-gjs-tagName="header" data-gjs-tagname="header">
+    <a href="../index.html" aria-label="Fatem storefront" class="dash-brand" data-gjs-type="link">
+      <span class="dash-mark" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">F</span>
+      <span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Fatem <em class="p-10" data-gjs-tagName="em" data-gjs-type="text" data-gjs-tagname="em">Overview</em></span>
     </a>
-    <nav class="dash-nav" aria-label="Admin areas">
-      <a href="index.html">Storefront</a>
-      <a href="pages/fatem-admin.html">Control room</a>
-      <a href="pages/admin.html">Operations</a>
-      <a href="pages/playground.html">API lab</a>
+    <nav aria-label="Admin areas" class="dash-nav" data-gjs-tagName="nav" data-gjs-type="text" data-gjs-tagname="nav">
+      <a href="../index.html" class="dash-nav-link" data-gjs-type="link">Storefront</a>
+      <a href="fatem-admin.html" class="dash-nav-link" data-gjs-type="link">Control room</a>
+      <a href="admin.html" class="dash-nav-link" data-gjs-type="link">Operations</a>
+      <a href="playground.html" class="dash-nav-link" data-gjs-type="link">API lab</a>
     </nav>
-    <div class="dash-header-right">
-      <span class="no-drop" id="who" v-text="who"></span>
-      <button id="logout" class="ghost" v-if="showApp" v-on:click="logout">Logout</button>
+    <div class="dash-header-right" data-gjs-type="block">
+      <span id="who" v-text="who" class="no-drop" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">owner@fatem.com</span>
+      <button id="logout" v-on:click="logout" class="ghost is-hidden" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Logout</button>
     </div>
   </header>
 
-  <div class="dash-wrap">
-    <section class="login-shell" v-if="showLogin">
-      <div class="login-story">
-        <p class="eyebrow">Private by design</p>
-        <h1>A quiet view of the whole store.</h1>
-        <p>Sign in to see catalogue size, revenue, recent orders and stock watch. The Google Sheet stays private; the browser only talks to Apps Script.</p>
-        <div class="login-rule"><span>ROSE</span><span>WHITE</span><span>BLACK</span></div>
+  <div class="dash-wrap" data-gjs-type="block">
+    <section class="login-shell auth-panel" data-gjs-type="section">
+      <div class="login-story" data-gjs-type="block">
+        <p class="eyebrow" data-gjs-type="text">Private by design</p>
+        <h1 class="dash-title" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">A quiet view of the whole store.</h1>
+        <p class="p-10" data-gjs-type="text">Sign in to see catalogue size, revenue, recent orders and stock watch. The Google Sheet stays private; the browser only talks to Apps Script.</p>
+        <div class="login-rule" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">ROSE</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">WHITE</span><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">BLACK</span></div>
       </div>
-      <section class="login-card">
-        <p class="eyebrow">Restricted access</p>
-        <h2>Admin sign in</h2>
-        <form v-on:submit.prevent="login">
-          <label class="full">Email
-            <input class="full" type="email" v-model="email" required placeholder="you@example.com" autocomplete="username">
-          </label>
-          <label class="full">Store admin password
-            <input class="full" type="password" v-model="password" required minlength="10" autocomplete="current-password">
-          </label>
-          <button class="full" type="submit">Sign in</button>
+      <section class="login-card" data-gjs-type="section">
+        <p class="eyebrow" data-gjs-type="text">Restricted access</p>
+        <h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Admin sign in</h2>
+        <form v-on:submit.prevent="login" class="dash-form form-column" data-gjs-tagName="form" data-gjs-tagname="form">
+          <div class="form-field dash-field" data-gjs-type="block">
+            <label for="dashEmail" class="form-label dash-label" data-gjs-type="label">Email</label>
+            <input type="email" name="default-name" placeholder="owner@fatem.com" id="dashEmail" v-model="email" required autocomplete="username" class="form-control dash-input full" data-gjs-type="input" data-gjs-void="true">
+          </div>
+          <div class="form-field dash-field" data-gjs-type="block">
+            <label for="dashPassword" class="form-label dash-label" data-gjs-type="label">Store admin password</label>
+            <input type="password" name="default-name" placeholder="At least 10 characters" id="dashPassword" v-model="password" required minlength="10" autocomplete="current-password" class="form-control dash-input full" data-gjs-type="input" data-gjs-void="true">
+          </div>
+          <button type="submit" v-bind:disabled="busy" v-text="busy ? 'Signing in.' : 'Sign in'" class="form-submit full" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Sign in</button>
+          <p id="loginMsg" v-text="loginMsg" class="form-message msg no-drop" data-gjs-type="text">Status message</p>
         </form>
-        <p id="loginMsg" class="msg no-drop" v-text="loginMsg"></p>
       </section>
     </section>
 
-    <main id="app" v-if="showApp">
-      <div class="overview-head">
-        <div>
-          <p class="eyebrow">Today at a glance</p>
-          <h1>Store overview</h1>
+    <main id="app" class="app-shell is-hidden" data-gjs-tagName="main" data-gjs-tagname="main">
+      <div class="overview-head" data-gjs-type="block">
+        <div class="inf-block p-10" data-gjs-type="block">
+          <p class="eyebrow" data-gjs-type="text">Today at a glance</p>
+          <h1 class="p-10" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">Store overview</h1>
         </div>
-        <p>All figures are read from the live backend. Money is shown in EGP.</p>
+        <p class="p-10" data-gjs-type="text">All figures are read from the live backend. Money is shown in EGP.</p>
       </div>
 
-      <section class="kpi-board">
-        <div class="kpi primary">
-          <span>Net revenue · 14 days</span>
-          <strong class="no-drop" id="cardRevenue" v-text="cardRevenue"></strong>
-          <small>after discounts</small>
+      <section class="kpi-board" data-gjs-type="section">
+        <div class="kpi primary" data-gjs-type="block">
+          <span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Net revenue | 14 days</span>
+          <strong id="cardRevenue" v-text="cardRevenue" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">0</strong>
+          <small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">after discounts</small>
         </div>
-        <div class="kpi"><span>Products</span><strong class="no-drop" id="cardProducts" v-text="cardProducts"></strong><small>in catalogue</small></div>
-        <div class="kpi"><span>Orders</span><strong class="no-drop" id="cardOrders" v-text="cardOrders"></strong><small>recorded</small></div>
-        <div class="kpi"><span>Low stock</span><strong class="no-drop" id="cardLowStock" v-text="cardLowStock"></strong><small>needs attention</small></div>
-        <div class="kpi"><span>Schema</span><strong class="no-drop" id="cardHealth" v-text="cardHealth"></strong><small>21 sheets</small></div>
+        <div class="kpi" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Products</span><strong id="cardProducts" v-text="cardProducts" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">0</strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">in catalogue</small></div>
+        <div class="kpi" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Orders</span><strong id="cardOrders" v-text="cardOrders" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">0</strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">recorded</small></div>
+        <div class="kpi" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Low stock</span><strong id="cardLowStock" v-text="cardLowStock" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">0</strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">needs attention</small></div>
+        <div class="kpi" data-gjs-type="block"><span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Schema</span><strong id="cardHealth" v-text="cardHealth" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">0</strong><small class="p-10" data-gjs-tagName="small" data-gjs-type="text" data-gjs-tagname="small">21 sheets</small></div>
       </section>
 
-      <section class="panel create-panel">
-        <div class="panel-head">
-          <div><p class="eyebrow">Catalogue</p><h2>Add a product</h2></div>
-          <p>Category, variant and stock are created in one server-side call.</p>
+      <section class="panel create-panel" data-gjs-type="section">
+        <div class="panel-head" data-gjs-type="block">
+          <div class="inf-block p-10" data-gjs-type="block"><p class="eyebrow" data-gjs-type="text">Catalogue</p><h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Add a product</h2></div>
+          <p class="p-10" data-gjs-type="text">Category, variant and stock are created in one server-side call.</p>
         </div>
-        <form v-on:submit.prevent="createProduct">
-          <div><label>Title</label><input v-model="title" required placeholder="e.g. Rose cotton tee"></div>
-          <div><label>Slug</label><input v-model="slug" placeholder="optional"></div>
-          <div><label>Category name</label><input v-model="catName" placeholder="e.g. Clothing"></div>
-          <div><label>Category slug</label><input v-model="catSlug" placeholder="optional"></div>
-          <div><label>SKU</label><input v-model="sku" placeholder="optional"></div>
-          <div><label>Price (EGP)</label><input v-model.number="price" type="number" min="0.01" step="0.01" required></div>
-          <div><label>Initial stock</label><input v-model.number="stock" type="number" min="0" step="1"></div>
-          <div><label>Status</label><select v-model="status"><option value="published">published</option><option value="draft">draft</option></select></div>
-          <div class="full"><label>Description</label><textarea v-model="desc" rows="2"></textarea></div>
-          <button class="full" type="submit">Create product</button>
+        <form v-on:submit.prevent="createProduct" class="dash-form form-column" data-gjs-tagName="form" data-gjs-tagname="form">
+          <div class="form-row" data-gjs-type="block">
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodTitle" class="form-label dash-label" data-gjs-type="label">Title</label><input type="text" name="default-name" placeholder="e.g. Rose cotton tee" id="prodTitle" v-model="title" required class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodSlug" class="form-label dash-label" data-gjs-type="label">Slug</label><input type="text" name="default-name" placeholder="rose-cotton-tee" id="prodSlug" v-model="slug" class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+          </div>
+          <div class="form-row" data-gjs-type="block">
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodCatName" class="form-label dash-label" data-gjs-type="label">Category name</label><input type="text" name="default-name" placeholder="e.g. Clothing" id="prodCatName" v-model="catName" class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodCatSlug" class="form-label dash-label" data-gjs-type="label">Category slug</label><input type="text" name="default-name" placeholder="clothing" id="prodCatSlug" v-model="catSlug" class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+          </div>
+          <div class="form-row" data-gjs-type="block">
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodSku" class="form-label dash-label" data-gjs-type="label">SKU</label><input type="text" name="default-name" placeholder="FAT-TEE-001" id="prodSku" v-model="sku" class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodPrice" class="form-label dash-label" data-gjs-type="label">Price (EGP)</label><input type="number" name="default-name" placeholder="199.00" id="prodPrice" v-model.number="price" min="0.01" step="0.01" required class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+          </div>
+          <div class="form-row" data-gjs-type="block">
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodStock" class="form-label dash-label" data-gjs-type="label">Initial stock</label><input type="number" name="default-name" placeholder="25" id="prodStock" v-model.number="stock" min="0" step="1" class="form-control dash-input" data-gjs-type="input" data-gjs-void="true"></div>
+            <div class="form-field dash-field" data-gjs-type="block"><label for="prodStatus" class="form-label dash-label" data-gjs-type="label">Status</label><select id="prodStatus" v-model="status" class="form-control dash-input dash-select" data-gjs-tagName="select" data-gjs-tagname="select"><option value="published" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">published</option><option value="draft" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">draft</option></select></div>
+          </div>
+          <div class="form-field dash-field full" data-gjs-type="block"><label for="prodDesc" class="form-label dash-label" data-gjs-type="label">Description</label><textarea id="prodDesc" v-model="desc" rows="2" placeholder="Soft cotton tee in rose." class="form-control dash-input dash-textarea" data-gjs-tagName="textarea" data-gjs-type="text" data-gjs-tagname="textarea">Soft cotton tee in rose.</textarea></div>
+          <button type="submit" v-bind:disabled="busy" v-text="busy ? 'Creating.' : 'Create product'" class="form-submit full" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Create product</button>
+          <p id="productMsg" v-text="productMsg" class="form-message msg no-drop" data-gjs-type="text">Status message</p>
         </form>
-        <p id="productMsg" class="msg no-drop" v-text="productMsg"></p>
       </section>
 
-      <section class="panel products-section">
-        <div class="panel-head">
-          <div><p class="eyebrow">Catalogue</p><h2>Products</h2></div>
-          <p>SKU and price come from the active variant.</p>
+      <section class="panel products-section" data-gjs-type="section">
+        <div class="panel-head" data-gjs-type="block">
+          <div class="inf-block p-10" data-gjs-type="block"><p class="eyebrow" data-gjs-type="text">Catalogue</p><h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Products</h2></div>
+          <p class="p-10" data-gjs-type="text">SKU and price come from the active variant.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Status</th></tr></thead>
-            <tbody id="productsBody">
-              <tr v-for="p in products" v-bind:key="p.id">
-                <td class="no-drop" v-text="p.title"></td>
-                <td class="no-drop" v-text="variantSkus(p)"></td>
-                <td class="num no-drop" v-text="variantPrices(p)"></td>
-                <td><span class="chip no-drop" v-text="p.status"></span></td>
+        <div class="table-wrap" data-gjs-type="block">
+          <table data-gjs-type="table" data-gjs-droppable="[&quot;tbody&quot;,&quot;thead&quot;,&quot;tfoot&quot;]">
+            <thead data-gjs-type="thead" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]"><tr data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Product</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">SKU</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Price</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Status</th></tr></thead>
+            <tbody id="productsBody" data-gjs-type="tbody" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]">
+              <tr v-for="p in products" v-bind:key="p.id" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]">
+                <td v-text="p.title" class="no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Product title</td>
+                <td v-text="variantSkus(p)" class="no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">SKU</td>
+                <td v-text="variantPrices(p)" class="num no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">EGP 0.00</td>
+                <td data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"><span v-text="p.status" class="chip no-drop" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">published</span></td>
               </tr>
-              <tr v-if="!products.length"><td colspan="4" class="empty">No products yet. Create one above.</td></tr>
+              <tr v-if="!products.length" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><td colspan="4" class="empty" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">No products yet. Create one above.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="grid">
-        <div class="panel">
-          <div class="panel-head compact"><h2>Recent orders</h2><a href="pages/admin.html">Open operations →</a></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Order</th><th>Status</th><th>Payment</th><th>Total</th><th>Phone</th></tr></thead>
-              <tbody id="ordersBody">
-                <tr v-for="o in orders" v-bind:key="o.id">
-                  <td><strong class="no-drop" v-text="o.order_number"></strong></td>
-                  <td><span class="chip no-drop" v-text="o.status"></span></td>
-                  <td><span class="chip no-drop" v-bind:class="o.payment_status" v-text="o.payment_status"></span></td>
-                  <td class="num no-drop" v-text="money(o.total_minor)"></td>
-                  <td class="no-drop" v-text="orderPhone(o)"></td>
+      <section class="grid" data-gjs-type="section">
+        <div class="panel" data-gjs-type="block">
+          <div class="panel-head compact" data-gjs-type="block"><h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Recent orders</h2><a href="admin.html" class="dash-text-link" data-gjs-type="link">Open operations -&gt;</a></div>
+          <div class="table-wrap" data-gjs-type="block">
+            <table data-gjs-type="table" data-gjs-droppable="[&quot;tbody&quot;,&quot;thead&quot;,&quot;tfoot&quot;]">
+              <thead data-gjs-type="thead" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]"><tr data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Order</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Status</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Payment</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Total</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Phone</th></tr></thead>
+              <tbody id="ordersBody" data-gjs-type="tbody" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]">
+                <tr v-for="o in orders" v-bind:key="o.id" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]">
+                  <td data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"><strong v-text="o.order_number" class="no-drop" data-gjs-tagName="strong" data-gjs-type="text" data-gjs-tagname="strong">FAT-0001</strong></td>
+                  <td data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"><span v-text="o.status" class="chip no-drop" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">published</span></td>
+                  <td data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]"><span v-bind:class="o.payment_status" v-text="o.payment_status" class="chip no-drop" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">pending</span></td>
+                  <td v-text="money(o.total_minor)" class="num no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">EGP 0.00</td>
+                  <td v-text="orderPhone(o)" class="no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">01000000000</td>
                 </tr>
-                <tr v-if="!orders.length"><td colspan="5" class="empty">No orders yet.</td></tr>
+                <tr v-if="!orders.length" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><td colspan="5" class="empty" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">No orders yet.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <div class="panel">
-          <div class="panel-head compact"><h2>Low stock</h2><a href="pages/admin.html">Adjust stock →</a></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Product</th><th>SKU</th><th>Available</th><th>Threshold</th></tr></thead>
-              <tbody id="lowBody">
-                <tr v-for="v in lowStock" v-bind:key="v.variant_id">
-                  <td class="no-drop" v-text="v.product_title"></td>
-                  <td class="no-drop" v-text="v.sku"></td>
-                  <td class="num no-drop" v-text="v.available"></td>
-                  <td class="num no-drop" v-text="v.threshold"></td>
+        <div class="panel" data-gjs-type="block">
+          <div class="panel-head compact" data-gjs-type="block"><h2 class="p-10" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Low stock</h2><a href="admin.html" class="dash-text-link" data-gjs-type="link">Adjust stock -&gt;</a></div>
+          <div class="table-wrap" data-gjs-type="block">
+            <table data-gjs-type="table" data-gjs-droppable="[&quot;tbody&quot;,&quot;thead&quot;,&quot;tfoot&quot;]">
+              <thead data-gjs-type="thead" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]"><tr data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Product</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">SKU</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Available</th><th data-gjs-tagName="th" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]" data-gjs-tagname="th">Threshold</th></tr></thead>
+              <tbody id="lowBody" data-gjs-type="tbody" data-gjs-draggable="[&quot;table&quot;]" data-gjs-droppable="[&quot;tr&quot;]">
+                <tr v-for="v in lowStock" v-bind:key="v.variant_id" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]">
+                  <td v-text="v.product_title" class="no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">Product title</td>
+                  <td v-text="v.sku" class="no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">SKU</td>
+                  <td v-text="v.available" class="num no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">0</td>
+                  <td v-text="v.threshold" class="num no-drop" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">0</td>
                 </tr>
-                <tr v-if="!lowStock.length"><td colspan="4" class="empty">All stock is above threshold.</td></tr>
+                <tr v-if="!lowStock.length" data-gjs-type="row" data-gjs-draggable="[&quot;thead&quot;,&quot;tbody&quot;,&quot;tfoot&quot;]" data-gjs-droppable="[&quot;th&quot;,&quot;td&quot;]"><td colspan="4" class="empty" data-gjs-type="cell" data-gjs-draggable="[&quot;tr&quot;]">All stock is above threshold.</td></tr>
               </tbody>
             </table>
           </div>
@@ -183,7 +193,6 @@
     </main>
   </div>
 </div>
-
       
         
 
