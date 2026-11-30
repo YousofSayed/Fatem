@@ -1,158 +1,242 @@
 
         @font-face {
-          font-family: "alexandria-100";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9r7T6bHHJ8BRq0b.ttf");
+          font-family: "alfont_com_IBMPlexSansArabic-Medium.ttf";
+          src: url("../fonts/alfont_com_IBMPlexSansArabic-Medium.ttf");
           font-display: swap;
-          font-weight: 100;
-          font-style: normal;
-        }
-      
-
-        @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9r7T6bHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 100;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-200";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7TqbHHJ8BRq0b.ttf");
+          font-family: "alfont_com_Elgharib-Hayyakum-Allah-Taweel-Medium.ttf";
+          src: url("../fonts/alfont_com_Elgharib-Hayyakum-Allah-Taweel-Medium.ttf");
           font-display: swap;
-          font-weight: 200;
-          font-style: normal;
-        }
-      
-
-        @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7TqbHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 200;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-300";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9qlTqbHHJ8BRq0b.ttf");
+          font-family: "my-font.ttf";
+          src: url("../fonts/my-font.ttf");
           font-display: swap;
-          font-weight: 300;
-          font-style: normal;
-        }
-      
-
-        @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9qlTqbHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 300;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-500";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9rJTqbHHJ8BRq0b.ttf");
+          font-family: "alfont_com_Riqqa-Sans.ttf";
+          src: url("../fonts/alfont_com_Riqqa-Sans.ttf");
           font-display: swap;
-          font-weight: 500;
-          font-style: normal;
-        }
-      
-
-        @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9rJTqbHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 500;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-600";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9olSabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-100.ttf";
+          src: url("../fonts/Alexandria-100.ttf");
           font-display: swap;
-          font-weight: 600;
-          font-style: normal;
+          
+          
         }
       
 
         @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9olSabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-100";
+          src: url("../fonts/Alexandria-100.ttf");
           font-display: swap;
-          font-weight: 600;
-          font-style: normal;
-        }
-      
-
-
-
-        @font-face {
-          font-family: "alexandria-700";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9ocSabHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 700;
-          font-style: normal;
-        }
-      
-
-        @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9ocSabHHJ8BRq0b.ttf");
-          font-display: swap;
-          font-weight: 700;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-800";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7SabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-200.ttf";
+          src: url("../fonts/Alexandria-200.ttf");
           font-display: swap;
-          font-weight: 800;
-          font-style: normal;
+          
+          
         }
       
 
         @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9p7SabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-200";
+          src: url("../fonts/Alexandria-200.ttf");
           font-display: swap;
-          font-weight: 800;
-          font-style: normal;
+          
+          
         }
       
 
 
 
         @font-face {
-          font-family: "alexandria-900";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9pSSabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-300.ttf";
+          src: url("../fonts/Alexandria-300.ttf");
           font-display: swap;
-          font-weight: 900;
-          font-style: normal;
+          
+          
         }
       
 
         @font-face {
-          font-family: "Alexandria";
-          src: url("https://fonts.gstatic.com/s/alexandria/v6/UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9pSSabHHJ8BRq0b.ttf");
+          font-family: "Alexandria-300";
+          src: url("../fonts/Alexandria-300.ttf");
           font-display: swap;
-          font-weight: 900;
-          font-style: normal;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-500.ttf";
+          src: url("../fonts/Alexandria-500.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-500";
+          src: url("../fonts/Alexandria-500.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-600.ttf";
+          src: url("../fonts/Alexandria-600.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-600";
+          src: url("../fonts/Alexandria-600.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-700.ttf";
+          src: url("../fonts/Alexandria-700.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-700";
+          src: url("../fonts/Alexandria-700.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-800.ttf";
+          src: url("../fonts/Alexandria-800.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-800";
+          src: url("../fonts/Alexandria-800.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-900.ttf";
+          src: url("../fonts/Alexandria-900.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-900";
+          src: url("../fonts/Alexandria-900.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Alexandria-regular.ttf";
+          src: url("../fonts/Alexandria-regular.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Alexandria-regular";
+          src: url("../fonts/Alexandria-regular.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+
+
+        @font-face {
+          font-family: "Poppins-100.ttf";
+          src: url("../fonts/Poppins-100.ttf");
+          font-display: swap;
+          
+          
+        }
+      
+
+        @font-face {
+          font-family: "Poppins-100";
+          src: url("../fonts/Poppins-100.ttf");
+          font-display: swap;
+          
+          
         }
       
