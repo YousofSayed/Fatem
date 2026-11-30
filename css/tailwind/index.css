@@ -366,6 +366,9 @@
   .z-\[9999\] {
     z-index: 9999;
   }
+  .z-\[10000\] {
+    z-index: 10000;
+  }
   .z-\[99999999\] {
     z-index: 99999999;
   }
@@ -1298,6 +1301,9 @@
   }
   .text-amber-700 {
     color: var(--color-amber-700);
+  }
+  .text-black {
+    color: var(--color-black);
   }
   .text-emerald-600 {
     color: var(--color-emerald-600);
