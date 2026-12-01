@@ -6,6 +6,10 @@
   padding: 10px;
 }
 
+[v-cloak] {
+  display: none !important;
+}
+
 @layer base {
   /* html,
   body {
