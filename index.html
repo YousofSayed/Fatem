@@ -1087,7 +1087,7 @@ activeImage = i;" v-for="(gImage , i) in images" class="inf-block" data-gjs-type
           <button type="button" v-on:click.prevent="resetAll()" class="sf-primary-button" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Reset all filters</button>
         </div>
 
-        <div class="product-grid" data-gjs-type="block">
+        <div class="max-sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid" id="idke99c" data-gjs-type="block">
           <article v-for="product in products" v-bind:key="product._id" class="product-card" data-gjs-tagName="article" data-gjs-tagname="article">
             <a v-bind:href="'#/product/' + product._id" v-on:click.prevent="navigo.navigate('/product/' + product._id)" v-bind:aria-label="'View ' + product.name" class="product-media" data-gjs-type="link">
               <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-bind:src="product.image" v-bind:alt="product.name" loading="lazy" class="product-image" data-gjs-type="image" data-gjs-void="true">
