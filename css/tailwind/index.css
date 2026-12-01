@@ -546,14 +546,17 @@
   .h-\[2px\] {
     height: 2px;
   }
+  .h-\[60\%\] {
+    height: 60%;
+  }
   .h-\[60px\] {
     height: 60px;
   }
   .h-\[100px\] {
     height: 100px;
   }
-  .h-\[450px\] {
-    height: 450px;
+  .h-\[500px\] {
+    height: 500px;
   }
   .h-fit {
     height: fit-content;
@@ -569,6 +572,9 @@
   }
   .max-h-80 {
     max-height: calc(var(--spacing) * 80);
+  }
+  .max-h-\[400px\] {
+    max-height: 400px;
   }
   .max-h-\[600px\] {
     max-height: 600px;
@@ -1761,6 +1767,9 @@
     }
     .md\:h-12 {
       height: calc(var(--spacing) * 12);
+    }
+    .md\:h-\[470px\] {
+      height: 470px;
     }
     .md\:h-\[600px\] {
       height: 600px;
