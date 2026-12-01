@@ -1,1 +1,1 @@
-let mtNTA0Mw240973={};mtNTA0Mw240973.mtNTAyMg420974=gsap.fromTo("[motion-id=mtNTA0Mw240973]",{paused:!1},{paused:!1},"");
+let mtNTA0Mw240973={};mtNTA0Mw240973.mtNTAyMg420974=gsap.fromTo("[motion-id=mtNTA0Mw240973]",{paused:!1},{paused:!1},"");let mtNTA2OA6376865={};mtNTA2OA6376865.mtNTI2Ng11323866=gsap.fromTo("[motion-id=mtNTA2OA6376865]",{paused:!1},{scrollTrigger:{trigger:"[motion-id=mtNTA2OA6376865]",pin:!0,scrub:!0,scroller:".single-product-main"},paused:!1},"");
