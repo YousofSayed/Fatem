@@ -552,6 +552,9 @@
   .h-\[100px\] {
     height: 100px;
   }
+  .h-\[450px\] {
+    height: 450px;
+  }
   .h-fit {
     height: fit-content;
   }
