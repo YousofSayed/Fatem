@@ -288,9 +288,6 @@
   .top-3 {
     top: calc(var(--spacing) * 3);
   }
-  .top-9 {
-    top: calc(var(--spacing) * 9);
-  }
   .top-10 {
     top: calc(var(--spacing) * 10);
   }

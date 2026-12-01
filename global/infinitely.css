@@ -6,15 +6,11 @@
   padding: 10px;
 }
 
-[v-cloak] {
+body:not(:has([data-gjs-type="wrapper"])) [v-cloak] {
   display: none !important;
 }
 
 @layer base {
-  /* html,
-  body {
-    overflow-x: hidden;
-  } */
   body {
     background-color: white;
   }
